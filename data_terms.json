@@ -1,0 +1,17 @@
+{
+  "title": "Python 3 エンジニア認定データ分析試験",
+  "source": "自作まとめ",
+  "mock_count": 40,
+  "time_limit_min": 60,
+  "pass_rate": 70,
+  "questions": [
+    {
+      "id": 1,
+      "category": "統計",
+      "question": "データのばらつきを表す指標はどれか。",
+      "choices": ["平均値", "中央値", "最頻値", "標準偏差"],
+      "answer_index": 3,
+      "explanation": "標準偏差は分散の平方根で、平均からのばらつきを表す。"
+    }
+  ]
+}

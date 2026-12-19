@@ -3,741 +3,410 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>医療情報基礎知識 クイズ｜医療情報基礎用語集 第2版・訂正表(250424)対応</title>
-  <!-- Tailwind CSS CDN -->
+  <title>汎用 資格試験クイズ & 模擬試験メーカー（JSON連動）</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans JP -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
-    }
-    /* スムーズなフェードインアニメーション */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.28s ease-out forwards;
-    }
-  </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-slate-50 via-cyan-50/40 to-teal-50/50 text-slate-800 flex flex-col">
-
-  <!-- ヘッダー -->
-  <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-20">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-      <div class="flex items-center gap-3 cursor-pointer" id="header-home-link" title="スタート画面へ戻る">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-teal-500 text-white flex items-center justify-center shadow-sm shrink-0">
-          <!-- 医療クロス＋ブックのアイコン -->
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-tight">医療情報基礎知識 クイズ</h1>
-          <p class="text-xs text-slate-500">『医療情報基礎用語集 第2版』・訂正表（250424）準拠</p>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shrink-0">Q</span>
+        <div class="truncate">
+          <h1 id="headerTitle" class="font-bold text-base sm:text-lg text-slate-900 truncate">汎用 資格試験クイズ</h1>
+          <p id="headerMeta" class="text-xs text-slate-500 truncate">JSONを読み込んで、任意の試験・問題数・合格ラインに対応</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 text-xs">
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-medium">
-          合格基準 75%
-        </span>
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 font-medium">
-          非営利・学習用
-        </span>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="statsBtn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
+          正答率を見る
+        </button>
+        <button id="homeBtn" type="button" class="hidden px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+          最初に戻る
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- メインコンテンツ -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
     <!-- スタート画面 -->
-    <section id="start-screen" class="animate-fade-in space-y-6">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
-        <div class="max-w-2xl">
-          <span class="inline-block text-xs font-semibold tracking-wider uppercase text-teal-600 mb-2">
-            Medical Information Basic Glossary (2nd Ed.)
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-            医療情報の基礎知識を、<br class="hidden sm:inline" />四択クイズで楽しくチェック。
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-            一般社団法人日本医療情報学会 医療情報技師育成部会の『医療情報基礎用語集 第2版』および『訂正表（250424）』を出題範囲とした、医療情報基礎知識検定試験対策・復習用クイズアプリです。
+    <section id="startScreen" class="space-y-5">
+      <!-- 中断データ再開バナー -->
+      <div id="resumeBanner" class="hidden bg-indigo-50 border border-indigo-200 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="space-y-0.5 min-w-0">
+          <p class="text-sm font-bold text-indigo-900">中断したクイズが保存されています</p>
+          <p id="resumeDetail" class="text-xs text-indigo-700"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="resumeBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-700 transition">
+            続きから再開
+          </button>
+          <button id="discardResumeBtn" type="button" class="px-3 py-2 rounded-xl border border-indigo-300 bg-white text-indigo-700 text-xs font-medium hover:bg-indigo-100 transition">
+            破棄
+          </button>
+        </div>
+      </div>
+
+      <!-- データソース状態カード -->
+      <div id="dataStatusCard" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="space-y-0.5 min-w-0">
+          <p class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+            <span id="statusDot" class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span id="statusTitle">データJSONを確認中…</span>
           </p>
+          <p id="statusDetail" class="text-xs text-slate-500">同一フォルダの data.json / glossary-v2.json 等を自動検出するか、右から選択してください。</p>
+        </div>
+        <label class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer shrink-0 transition">
+          JSONファイルを選択
+          <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+
+      <!-- 模擬試験モードカード（汎用プリセット対応） -->
+      <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-white/20 text-white">模擬試験モード</span>
+          <span id="mockPresetBadge" class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-white/15 text-blue-50">プリセット選択可</span>
         </div>
 
-        <!-- 設定フォーム -->
-        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- 分野選択 -->
-          <div>
-            <label for="category-select" class="block text-sm font-semibold text-slate-700 mb-2">
-              出題分野を選択
-            </label>
-            <select id="category-select" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
-              <option value="ALL">全分野ランダム（22問）</option>
-              <option value="1">1. 医療制度と医療関連法規（4問）</option>
-              <option value="2">2. 病院業務と病院の運営管理（3問）</option>
-              <option value="3">3. 医療情報の特性と医療の情報倫理（3問）</option>
-              <option value="4">4. コンピュータの基礎（3問）</option>
-              <option value="5">5. 情報システムの基盤技術（3問）</option>
-              <option value="6">6. 医療情報システムの構成と機能（3問）</option>
-              <option value="7">7. 医療情報の標準化と活用（3問）</option>
+        <div class="grid sm:grid-cols-3 gap-3 bg-white/10 rounded-xl p-3">
+          <div class="sm:col-span-3">
+            <label for="examPresetSelect" class="block text-xs font-medium text-blue-100 mb-1">代表的な試験プリセット（選択すると問題数・時間・合格ラインを自動セット）</label>
+            <select id="examPresetSelect" class="w-full rounded-lg bg-white text-slate-800 px-3 py-2 text-xs sm:text-sm font-medium focus:outline-none">
+              <option value="custom">カスタム / JSONの設定を使用</option>
+              <option value="itpassport">ITパスポート（100問 / 120分 / 60%）</option>
+              <option value="fe_a">基本情報技術者 科目A（60問 / 90分 / 60%）</option>
+              <option value="g_kentei">JDLA G検定（160問 / 100分 / 70%目安）</option>
+              <option value="medical_basic">医療情報基礎知識検定（80問 / 60分 / 75%）</option>
+              <option value="python_data">Python 3 エンジニア認定データ分析（40問 / 60分 / 70%）</option>
+              <option value="tableau_found">Tableau基礎 / 汎用4択（45問 / 60分 / 75%）</option>
+              <option value="quick_20">ミニ模試（20問 / 20分 / 70%）</option>
             </select>
           </div>
-
-          <!-- 出題数選択 -->
           <div>
-            <span class="block text-sm font-semibold text-slate-700 mb-2">出題数</span>
-            <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="出題数選択">
-              <button type="button" data-count="5" class="count-btn py-3 px-3 rounded-xl border text-sm font-semibold transition border-slate-300 bg-slate-50 text-slate-700 hover:border-sky-400">
-                5問
-              </button>
-              <button type="button" data-count="10" class="count-btn py-3 px-3 rounded-xl border text-sm font-semibold transition border-sky-600 bg-sky-600 text-white shadow-sm">
-                10問
-              </button>
-              <button type="button" data-count="ALL" class="count-btn py-3 px-3 rounded-xl border text-sm font-semibold transition border-slate-300 bg-slate-50 text-slate-700 hover:border-sky-400">
-                全問
-              </button>
-            </div>
-            <p class="text-xs text-slate-500 mt-1.5">※ 選択した分野の問題数が少ない場合は全問出題されます。</p>
+            <label for="mockCountInput" class="block text-xs text-blue-100 mb-1">出題数</label>
+            <input id="mockCountInput" type="number" min="1" max="500" value="80" class="w-full rounded-lg bg-white text-slate-800 px-3 py-1.5 text-sm font-semibold focus:outline-none" />
+          </div>
+          <div>
+            <label for="mockTimeInput" class="block text-xs text-blue-100 mb-1">制限時間（分）</label>
+            <input id="mockTimeInput" type="number" min="1" max="300" value="60" class="w-full rounded-lg bg-white text-slate-800 px-3 py-1.5 text-sm font-semibold focus:outline-none" />
+          </div>
+          <div>
+            <label for="mockPassInput" class="block text-xs text-blue-100 mb-1">合格ライン（%）</label>
+            <input id="mockPassInput" type="number" min="1" max="100" value="75" class="w-full rounded-lg bg-white text-slate-800 px-3 py-1.5 text-sm font-semibold focus:outline-none" />
           </div>
         </div>
 
-        <!-- 開始ボタン -->
-        <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
-          <button id="start-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-bold text-base shadow-md hover:shadow-lg transition cursor-pointer">
-            <span>クイズを開始する</span>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+            全分野からバランスよく抽出し、終了時に合否判定と分野別正答率を表示します。途中の中断・再開にも対応しています。
+          </p>
+          <button id="startMockBtn" type="button" class="px-5 py-3 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 transition shrink-0 shadow-sm">
+            模擬試験を開始する
           </button>
-          <span class="text-xs text-slate-500 sm:ml-2">
-            💡 キーボードの <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-[11px]">1</kbd>〜<kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-[11px]">4</kbd> キーでも回答できます
-          </span>
         </div>
       </div>
 
-      <!-- 原本PDFダウンロード／閲覧リンク -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-        <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-          <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-          </svg>
-          公式PDF資料（日本医療情報学会 医療情報技師育成部会）
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <a href="https://www.hcit.or.jp/wp-content/uploads/2025/03/Medical-Information-Basic-Glossary-2nd.pdf" target="_blank" rel="noopener noreferrer"
-             class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/50 transition group">
-            <div class="min-w-0">
-              <p class="text-sm font-semibold text-slate-800 group-hover:text-sky-700 truncate">医療情報基礎用語集 第2版</p>
-              <p class="text-xs text-slate-500">令和7年3月26日発行（公式PDF）</p>
-            </div>
-            <span class="shrink-0 text-xs font-medium text-sky-600 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200">PDF</span>
-          </a>
-          <a href="https://www.hcit.or.jp/wp-content/uploads/2025/04/Medical-Information-Basic-Glossary-2nd_errata.pdf" target="_blank" rel="noopener noreferrer"
-             class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 transition group">
-            <div class="min-w-0">
-              <p class="text-sm font-semibold text-slate-800 group-hover:text-amber-800 truncate">医療情報基礎用語集 第2版 訂正表</p>
-              <p class="text-xs text-slate-500">訂正表（250424・公式PDF）</p>
-            </div>
-            <span class="shrink-0 text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">PDF</span>
-          </a>
+      <!-- 通常練習モードカード -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-blue-50 text-blue-700 border border-blue-200">通常練習モード</span>
+          <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-slate-100 text-slate-700">用語集型・4択問題型の両対応</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">条件を選んでスタート</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          キーボードの <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 border rounded">1</kbd>〜<kbd class="px-1.5 py-0.5 text-xs bg-slate-100 border rounded">4</kbd> で回答、<kbd class="px-1.5 py-0.5 text-xs bg-slate-100 border rounded">Enter</kbd> または <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 border rounded">Space</kbd> で次へ進めます。
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-4 pt-2">
+          <div>
+            <label for="categorySelect" class="block text-sm font-medium text-slate-700 mb-1.5">分野</label>
+            <select id="categorySelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="ALL">全分野</option>
+            </select>
+          </div>
+          <div>
+            <label for="modeSelect" class="block text-sm font-medium text-slate-700 mb-1.5">出題形式（用語集JSON時）</label>
+            <select id="modeSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="descToTerm" selected>解説 → 用語を当てる</option>
+              <option value="termToDesc">用語 → 解説を当てる</option>
+              <option value="mixed">ミックス（ランダム）</option>
+            </select>
+          </div>
+          <div>
+            <label for="countSelect" class="block text-sm font-medium text-slate-700 mb-1.5">出題数</label>
+            <select id="countSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="5">5問</option>
+              <option value="10" selected>10問</option>
+              <option value="20">20問</option>
+              <option value="40">40問</option>
+              <option value="50">50問</option>
+              <option value="80">80問</option>
+              <option value="100">100問</option>
+              <option value="ALL">全問</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <button id="startBtn" type="button" class="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition">
+            練習を開始する
+          </button>
+          <label class="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+            <input id="shuffleChoices" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            選択肢をシャッフル
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+            <input id="maskAnswer" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            問題文の答えを伏せ字化
+          </label>
         </div>
       </div>
 
-      <!-- 利用規約・出典について -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-        <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-          <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-          利用規約・著作権・出典について
-        </h3>
-        <dl class="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
-            <dt class="font-semibold text-slate-800">著作権</dt>
-            <dd class="sm:col-span-3">『医療情報基礎用語集 第2版』および訂正表の著作権は、一般社団法人日本医療情報学会 医療情報技師育成部会に帰属します。</dd>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
-            <dt class="font-semibold text-slate-800">出典</dt>
-            <dd class="sm:col-span-3">『医療情報基礎用語集 第2版』（令和7年3月26日）および『医療情報基礎用語集 第2版 訂正表』（250424）を出典としています。</dd>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
-            <dt class="font-semibold text-slate-800">情報時点</dt>
-            <dd class="sm:col-span-3">令和7年2月末現在の情報を元に記載されています。</dd>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
-            <dt class="font-semibold text-slate-800">利用目的</dt>
-            <dd class="sm:col-span-3">学校や組織内教育・個人学習などの「非営利目的」での利用を前提としています。</dd>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
-            <dt class="font-semibold text-slate-800">改変の明記</dt>
-            <dd class="sm:col-span-3">本アプリでは、元の解説文を四択問題（問題文・選択肢・解説）として一部改変・加工しています。</dd>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
-            <dt class="font-semibold text-slate-800">商標について</dt>
-            <dd class="sm:col-span-3">記載されている製品名は、各メーカの商標または登録商標です。</dd>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
-            <dt class="font-semibold text-slate-800">試験範囲の注記</dt>
-            <dd class="sm:col-span-3">医療情報基礎知識検定試験は、本用語集以外からも出題されます。</dd>
-          </div>
-        </dl>
+      <!-- 注記・出典カード -->
+      <div id="noteCard" class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900 space-y-1">
+        <p class="font-semibold">出典・利用上の注記</p>
+        <p id="errataNote" class="text-xs text-amber-800">JSONファイル内に source / note / errata_note がある場合はここに自動表示されます。</p>
       </div>
     </section>
 
     <!-- クイズ画面 -->
-    <section id="quiz-screen" class="hidden animate-fade-in space-y-5">
-      <!-- 進捗ヘッダー -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
-        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-600 mb-2">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="question-counter" class="text-sky-700 font-bold">第 1 問 / 10 問</span>
-            <span id="question-category-badge" class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-xs">
-              1. 医療制度と医療関連法規
-            </span>
+    <section id="quizScreen" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+          <div class="flex items-center gap-2">
+            <span id="sessionTypeBadge" class="px-2 py-0.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700">練習</span>
+            <span id="progressText" class="font-medium">第 1 / 10 問</span>
           </div>
-          <button id="quit-btn" type="button" class="text-xs text-slate-400 hover:text-slate-700 underline underline-offset-2 cursor-pointer">
-            トップに戻る
-          </button>
-        </div>
-        <!-- 進捗バー -->
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-          <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-teal-500 rounded-full transition-all duration-300" style="width: 10%"></div>
-        </div>
-      </div>
-
-      <!-- 問題カード -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
-        <!-- 訂正表反映バッジなど -->
-        <div id="question-badges" class="mb-3 flex flex-wrap gap-2"></div>
-
-        <!-- 問題文 -->
-        <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
-          ここに問題文が表示されます。
-        </h2>
-
-        <!-- 四択ボタン -->
-        <div id="choices-container" class="grid grid-cols-1 gap-3">
-          <!-- JSで動的生成 -->
-        </div>
-
-        <!-- 解説ボックス（回答後に表示） -->
-        <div id="explanation-box" class="hidden mt-6 rounded-xl border p-5 animate-fade-in">
-          <div class="flex items-center gap-2 mb-2">
-            <span id="result-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
-            <span id="source-page-badge" class="text-xs text-slate-500 font-medium"></span>
+          <div class="flex items-center gap-3">
+            <span id="timerText" class="text-xs font-mono text-slate-500">00:00</span>
+            <span id="scoreText" class="font-medium text-blue-700">正解: 0（正答率 0%）</span>
           </div>
-          <p id="explanation-text" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
         </div>
 
-        <!-- 次へボタン -->
-        <div class="mt-6 flex justify-end">
-          <button id="next-btn" type="button" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-sm transition cursor-pointer">
-            <span id="next-btn-label">次の問題へ</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="questionCategory" class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700"></span>
+            <span id="questionModeBadge" class="px-2.5 py-0.5 text-xs font-medium rounded-md bg-blue-50 text-blue-700"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="pauseBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-indigo-300 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
+              中断して保存
+            </button>
+            <button id="finishBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 transition">
+              終了して採点
+            </button>
+          </div>
+        </div>
+
+        <h2 id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed whitespace-pre-line"></h2>
+
+        <div id="choicesContainer" class="space-y-2.5"></div>
+
+        <div id="feedbackBox" class="hidden rounded-xl border p-4 space-y-2">
+          <div id="feedbackTitle" class="font-bold text-sm"></div>
+          <p id="feedbackExplanation" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+          <p id="feedbackGlossaryRef" class="text-xs text-slate-500"></p>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <span class="text-xs text-slate-400">ショートカット: 1-4で解答 / Enterで次へ</span>
+          <button id="nextBtn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition">
+            次の問題へ
           </button>
         </div>
       </div>
     </section>
 
     <!-- 結果画面 -->
-    <section id="result-screen" class="hidden animate-fade-in space-y-6">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center">
-        <div id="pass-icon-container" class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4">
-          <!-- JSでアイコン切り替え -->
-        </div>
-        <h2 id="result-title" class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">結果発表</h2>
-        <p id="result-subtitle" class="text-sm sm:text-base text-slate-600 mb-6"></p>
-
-        <div class="inline-flex items-baseline gap-2 px-6 py-4 rounded-2xl bg-slate-50 border border-slate-200 mb-6">
-          <span class="text-sm font-medium text-slate-500">正答率</span>
-          <span id="result-rate" class="text-4xl sm:text-5xl font-extrabold text-sky-700">0%</span>
-          <span id="result-score" class="text-sm font-semibold text-slate-600 ml-2">(0 / 0 問正解)</span>
-        </div>
-
-        <!-- 合格ライン表示バー -->
-        <div class="max-w-md mx-auto mb-8">
-          <div class="flex justify-between text-xs text-slate-500 mb-1">
-            <span>0%</span>
-            <span class="font-semibold text-teal-700">合格基準 75%</span>
-            <span>100%</span>
-          </div>
-          <div class="relative w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
-            <div id="result-bar" class="h-full rounded-full transition-all duration-700" style="width: 0%"></div>
-            <!-- 75%基準線 -->
-            <div class="absolute top-0 bottom-0 left-3/4 w-0.5 bg-slate-800/60" title="合格基準 75%"></div>
-          </div>
-        </div>
-
-        <!-- アクションボタン -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button id="review-btn" type="button" class="hidden w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-sm transition cursor-pointer">
+    <section id="resultScreen" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm text-center space-y-4">
+        <p id="resultBadge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold"></p>
+        <h2 id="resultTitle" class="text-2xl font-bold text-slate-900"></h2>
+        <p id="resultSummary" class="text-slate-600 text-sm"></p>
+        <p id="resultMeta" class="text-xs text-slate-400"></p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button id="reviewWrongBtn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-amber-600 text-white font-semibold hover:bg-amber-700 transition">
             間違えた問題を復習する
           </button>
-          <button id="retry-btn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-bold shadow-sm transition cursor-pointer">
+          <button id="retryBtn" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition">
             もう一度挑戦する
           </button>
-          <button id="back-home-btn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold transition cursor-pointer">
-            設定画面へ戻る
+          <button id="backToStartBtn" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-100 transition">
+            トップに戻る
           </button>
         </div>
       </div>
 
-      <!-- 間違えた問題の一覧 -->
-      <div id="wrong-list-card" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
-        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-          間違えた問題と解説
-        </h3>
-        <div id="wrong-list" class="space-y-4">
-          <!-- JSで生成 -->
-        </div>
+      <div id="categoryScoreCard" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <h3 class="font-bold text-sm text-slate-900">分野別の正答率</h3>
+        <div id="categoryScoreList" class="space-y-2.5"></div>
       </div>
-    </section>
 
+      <div id="resultBreakdown" class="space-y-3"></div>
+    </section>
   </main>
 
-  <!-- フッター（利用規約遵守表記・常時表示） -->
-  <footer class="bg-white border-t border-slate-200 mt-auto">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-2 text-xs text-slate-600 leading-relaxed">
-      <p class="font-semibold text-slate-800">【利用規約・著作権および出典に関する表記】</p>
-      <ul class="space-y-1 list-disc list-inside">
-        <li><strong>著作権：</strong>一般社団法人日本医療情報学会 医療情報技師育成部会に帰属します。</li>
-        <li><strong>出典：</strong>『医療情報基礎用語集 第2版』（令和7年3月26日）および『医療情報基礎用語集 第2版 訂正表』（250424）</li>
-        <li><strong>情報時点：</strong>令和7年2月末現在の情報を元に記載されています。</li>
-        <li><strong>利用目的：</strong>学校や組織内教育・個人学習などの「非営利目的」での利用を前提としています。</li>
-        <li><strong>改変の明記：</strong>元の解説文を四択問題（問題文・選択肢・解説）として一部改変・加工しています。</li>
-        <li><strong>商標：</strong>記載されている製品名は、各メーカの商標または登録商標です。</li>
-        <li><strong>試験範囲の注記：</strong>医療情報基礎知識検定試験は、本用語集以外からも出題されます。</li>
-      </ul>
-      <div class="pt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-        <a href="https://www.hcit.or.jp/wp-content/uploads/2025/03/Medical-Information-Basic-Glossary-2nd.pdf" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:underline">
-          公式PDF：医療情報基礎用語集 第2版
-        </a>
-        <a href="https://www.hcit.or.jp/wp-content/uploads/2025/04/Medical-Information-Basic-Glossary-2nd_errata.pdf" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:underline">
-          公式PDF：訂正表（250424）
-        </a>
+  <!-- 正答率・学習記録モーダル -->
+  <div id="statsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-xl border border-slate-200 p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h2 class="text-lg font-bold text-slate-900">これまでの正答率・学習記録</h2>
+        <button id="closeStatsBtn" type="button" class="px-2.5 py-1 rounded-lg text-sm text-slate-500 hover:bg-slate-100">閉じる</button>
       </div>
+
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+          <p class="text-xs text-slate-500">累計回答数</p>
+          <p id="statTotalAnswered" class="text-xl font-bold text-slate-900 mt-1">0問</p>
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+          <p class="text-xs text-emerald-700">累計正解数</p>
+          <p id="statTotalCorrect" class="text-xl font-bold text-emerald-800 mt-1">0問</p>
+        </div>
+        <div class="rounded-xl bg-blue-50 border border-blue-200 p-3">
+          <p class="text-xs text-blue-700">累計正答率</p>
+          <p id="statOverallRate" class="text-xl font-bold text-blue-800 mt-1">0%</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-sm font-bold text-slate-800">分野別の累計正答率</h3>
+        <div id="statCategoryList" class="space-y-2 text-sm"></div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-sm font-bold text-slate-800">模擬試験の履歴（直近10件）</h3>
+        <div id="statMockHistory" class="space-y-2 text-xs"></div>
+      </div>
+
+      <div class="flex items-center justify-between border-t border-slate-200 pt-3">
+        <p class="text-xs text-slate-400">※記録はこのブラウザのローカルキャッシュ（localStorage）に保存されます。</p>
+        <button id="resetStatsBtn" type="button" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 text-xs font-medium hover:bg-rose-50 transition">
+          記録をリセット
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-xs text-slate-500">
+    <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <p id="footerSource">汎用 資格試験クイズアプリ（JSON連動・ローカル保存対応）</p>
+      <span class="text-slate-400">非営利・学習用テンプレート</span>
     </div>
   </footer>
 
-  <!-- クイズデータおよび制御スクリプト -->
   <script>
-    /**
-     * 分野ラベル定義
-     */
-    const CATEGORIES = {
-      '1': '1. 医療制度と医療関連法規',
-      '2': '2. 病院業務と病院の運営管理',
-      '3': '3. 医療情報の特性と医療の情報倫理',
-      '4': '4. コンピュータの基礎',
-      '5': '5. 情報システムの基盤技術',
-      '6': '6. 医療情報システムの構成と機能',
-      '7': '7. 医療情報の標準化と活用'
+    const SAVED_SESSION_KEY = "genquiz_saved_session_v1";
+    const STATS_KEY = "genquiz_stats_v1";
+
+    // 代表的な試験プリセット
+    const EXAM_PRESETS = {
+      itpassport: { name: "ITパスポート試験", count: 100, timeMin: 120, passRate: 60 },
+      fe_a: { name: "基本情報技術者 科目A", count: 60, timeMin: 90, passRate: 60 },
+      g_kentei: { name: "JDLA G検定", count: 160, timeMin: 100, passRate: 70 },
+      medical_basic: { name: "医療情報基礎知識検定", count: 80, timeMin: 60, passRate: 75 },
+      python_data: { name: "Python 3 エンジニア認定データ分析", count: 40, timeMin: 60, passRate: 70 },
+      tableau_found: { name: "Tableau基礎 / 汎用4択", count: 45, timeMin: 60, passRate: 75 },
+      quick_20: { name: "ミニ模試", count: 20, timeMin: 20, passRate: 70 }
     };
 
-    /**
-     * 問題データ（全22問）
-     * 『医療情報基礎用語集 第2版』および『訂正表（250424）』準拠
-     */
-    const QUESTIONS = [
-      // --- 1. 医療制度と医療関連法規（4問） ---
-      {
-        id: 'q1-1',
-        category: '1',
-        question: '次世代医療基盤法の2024年施行改正で新たに創設された情報はどれか。',
-        choices: [
-          '仮名加工医療情報',
-          '匿名加工医療情報',
-          '特定個人情報',
-          '個人関連情報'
-        ],
-        answerIndex: 0,
-        explanation: '2023年公布・2024年施行の改正次世代医療基盤法では、従来の「匿名加工医療情報」に加え、他の情報と照合しない限り個人を特定できないよう加工した「仮名加工医療情報」を作成し、利用に供する仕組みが創設されました。',
-        sourcePage: '第2版 p.3（次世代医療基盤法・仮名加工医療情報）',
-        errata: false
-      },
-      {
-        id: 'q1-2',
-        category: '1',
-        question: '【訂正表250424反映】診療放射線技師および歯科衛生士の根拠法における「業務独占」はどれか。',
-        choices: [
-          'あり（○） ※第2版訂正表で「-」から「○」に訂正',
-          'なし（-）',
-          '診療放射線技師のみあり（○）',
-          '歯科衛生士のみあり（○）'
-        ],
-        answerIndex: 0,
-        explanation: '医療情報基礎用語集 第2版 訂正表（250424）により、p.18の表2「保健医療・福祉関係国家資格等の名称独占と業務独占」において、診療放射線技師と歯科衛生士の業務独占は「-」から「○（あり）」に訂正されました。',
-        sourcePage: '第2版 p.18 表2／訂正表（250424）p.1',
-        errata: true
-      },
-      {
-        id: 'q1-3',
-        category: '1',
-        question: '2024年度開始の第8次医療計画で「5疾病6事業」の6事業目として追加されたものはどれか。',
-        choices: [
-          '新興感染症等の感染拡大時における医療',
-          '在宅医療の確保',
-          '地域包括ケアシステムの推進',
-          '高齢者医療の確保'
-        ],
-        answerIndex: 0,
-        explanation: '以前は5疾病5事業でしたが、2024年度から開始した第8次医療計画において、6事業目として「新興感染症等の感染拡大時における医療」が追加されました。なお、在宅医療の確保は5疾病6事業とは別に医療計画の記載事項となっています。',
-        sourcePage: '第2版 p.10（5疾病6事業）',
-        errata: false
-      },
-      {
-        id: 'q1-4',
-        category: '1',
-        question: '2024年度から2035年度まで12年間で計画実施されている「健康日本21」の名称はどれか。',
-        choices: [
-          '健康日本21（第三次）',
-          '健康日本21（第二次）',
-          '健康日本21（第四次）',
-          '新・健康日本21'
-        ],
-        answerIndex: 0,
-        explanation: '健康日本21は2000年度から始まり、2013〜2022年度が第二次、そして課題等を踏まえた「健康日本21（第三次）」が2024年度から2035年度までの12年間で計画実施されています。',
-        sourcePage: '第2版 p.20（健康日本21）',
-        errata: false
-      },
-
-      // --- 2. 病院業務と病院の運営管理（3問） ---
-      {
-        id: 'q2-1',
-        category: '2',
-        question: '病床稼働率が100%を超える場合がある理由として正しいものはどれか。',
-        choices: [
-          '在院患者数に退院患者数を加算して算出するため',
-          '実働病床数ではなく許可病床数で割るため',
-          '外来患者数を含めて算出するため',
-          '平均在院日数が365日を超える場合があるため'
-        ],
-        answerIndex: 0,
-        explanation: '病床稼働率は「((在院患者延べ数＋退院患者延べ数) / (実働病床数×日数))×100」で算出します。入退院が同日に発生した病床は患者数が「2名」となるため、100%を超えることがあります（病床利用率より高くなるのが一般的）。',
-        sourcePage: '第2版 p.37（病床稼働率）',
-        errata: false
-      },
-      {
-        id: 'q2-2',
-        category: '2',
-        question: '医療安全における「ハインリッヒの法則」で、1件の大きな事故の裏にある軽微な事故とヒヤリハットの件数はどれか。',
-        choices: [
-          '軽微な事故29件、ヒヤリハット300件',
-          '軽微な事故19件、ヒヤリハット200件',
-          '軽微な事故30件、ヒヤリハット300件',
-          '軽微な事故10件、ヒヤリハット100件'
-        ],
-        answerIndex: 0,
-        explanation: 'ハインリッヒの法則は、1件の大きな事故・災害の裏には、29件の軽微な事故・災害、そして300件のヒヤリハットがあるという経験則です。重大事故防止のためにはヒヤリハットの段階で対処することが重要とされています。',
-        sourcePage: '第2版 p.41（ハインリッヒの法則）',
-        errata: false
-      },
-      {
-        id: 'q2-3',
-        category: '2',
-        question: '注射実施などの医療行為の際に行う「三点認証」で照合する3つの要素はどれか。',
-        choices: [
-          'オーダ認証（薬剤）、患者認証、実施者認証',
-          '患者認証、医師認証、薬剤師認証',
-          '病名認証、用量認証、時刻認証',
-          'オーダ認証、病床認証、保険証認証'
-        ],
-        answerIndex: 0,
-        explanation: '三点認証は、「どの薬剤（オーダ認証）を」「誰に（患者認証：リストバンド等）」「誰が（実施者認証：名札のFeliCaやバーコード等）」実施するかを照合して医療安全に貢献する方式です。',
-        sourcePage: '第2版 p.43（三点認証）',
-        errata: false
-      },
-
-      // --- 3. 医療情報の特性と医療の情報倫理（3問） ---
-      {
-        id: 'q3-1',
-        category: '3',
-        question: '優先的に標準化を進める「3文書6情報」のうち、「3文書」に含まれないものはどれか。',
-        choices: [
-          '処方箋',
-          '診療情報提供書',
-          '退院時サマリー（キー画像等を含む）',
-          '健康診断結果報告書'
-        ],
-        answerIndex: 0,
-        explanation: '3文書6情報の「3文書」は、①診療情報提供書、②キー画像等を含む退院時サマリー、③健康診断結果報告書です。処方情報は「6情報」に含まれます。',
-        sourcePage: '第2版 p.46（3文書6情報）',
-        errata: false
-      },
-      {
-        id: 'q3-2',
-        category: '3',
-        question: '診療録（カルテ）の法定保存期間（医師法）と放射線の照射録（診療放射線技師法）の保存期間の組合せはどれか。',
-        choices: [
-          '診療録5年、照射録2年',
-          '診療録3年、照射録2年',
-          '診療録5年、照射録3年',
-          '診療録10年、照射録5年'
-        ],
-        answerIndex: 0,
-        explanation: '法定保存期間は、診療録が5年間（医師法・歯科医師法）、放射線の照射録が2年間（診療放射線技師法）です。なお、調剤済み処方箋・調剤録は3年間、特定生物由来製品の記録は20年間です。',
-        sourcePage: '第2版 p.46 表5（法定保存期間）',
-        errata: false
-      },
-      {
-        id: 'q3-3',
-        category: '3',
-        question: '患者の意思によらず医師が治療法を決定するような、強い立場にある者が弱い立場にある者に介入・干渉することを何というか。',
-        choices: [
-          'パターナリズム',
-          'インフォームドコンセント',
-          'セカンドオピニオン',
-          'オプトアウト'
-        ],
-        answerIndex: 0,
-        explanation: 'パターナリズムとは、強い立場にある者が弱い立場にある者に対し、後者の意思に反して行動に介入・干渉することです。かつての医療では医師主導のパターナリズムが主流でしたが、現在は説明と同意（IC）が重視されます。',
-        sourcePage: '第2版 p.49（パターナリズム）',
-        errata: false
-      },
-
-      // --- 4. コンピュータの基礎（3問） ---
-      {
-        id: 'q4-1',
-        category: '4',
-        question: 'コンピュータの五大装置のうち、中央処理装置（CPU）を構成する2つの装置はどれか。',
-        choices: [
-          '演算装置と制御装置',
-          '入力装置と出力装置',
-          '記憶装置と演算装置',
-          '制御装置と記憶装置'
-        ],
-        answerIndex: 0,
-        explanation: '中央処理装置（CPU: Central Processing Unit）は、算術・論理演算を行う「演算装置」と、他の装置を制御する「制御装置」を総称したものです。',
-        sourcePage: '第2版 p.64（中央処理装置）',
-        errata: false
-      },
-      {
-        id: 'q4-2',
-        category: '4',
-        question: '複数のハードディスクを組み合わせ、分割したデータとそのパリティ値を分散記録して速度と信頼性を向上させるRAIDレベルはどれか。',
-        choices: [
-          'RAID 5',
-          'RAID 0',
-          'RAID 1',
-          'RAID 2'
-        ],
-        answerIndex: 0,
-        explanation: 'RAID 5は、分割したデータとそのパリティ値を複数のディスクに分散記録することで速度と信頼性を両立させます。RAID 0はストライピング（速度向上のみ）、RAID 1はミラーリング（信頼性向上）です。',
-        sourcePage: '第2版 p.71（RAID）',
-        errata: false
-      },
-      {
-        id: 'q4-3',
-        category: '4',
-        question: '圧縮したデータを解凍した場合に、圧縮前のデータに完全には戻らないが圧縮率を上げられる圧縮方式はどれか。',
-        choices: [
-          '非可逆圧縮（例：JPEG）',
-          '可逆圧縮（例：ZIP）',
-          '差分圧縮',
-          'テキスト圧縮'
-        ],
-        answerIndex: 0,
-        explanation: '非可逆圧縮（不可逆圧縮）は、解凍時に元のデータに完全には戻らず情報欠落があるものの、圧縮率を高くできる方式です。代表例に静止画のJPEGなどがあります。',
-        sourcePage: '第2版 p.62-63（非可逆圧縮）',
-        errata: false
-      },
-
-      // --- 5. 情報システムの基盤技術（3問） ---
-      {
-        id: 'q5-1',
-        category: '5',
-        question: 'データベースのトランザクション処理が備えるべきACID特性のうち「A（Atomicity）」の意味はどれか。',
-        choices: [
-          '原子性：すべて完了するか、まったく実行されないかのどちらか',
-          '一貫性：実行前後でデータの整合性が保たれる',
-          '独立性：同時実行されても互いに影響を受けない',
-          '永続性：完了後は障害が発生してもデータが失われない'
-        ],
-        answerIndex: 0,
-        explanation: 'ACID特性は、A=Atomicity（原子性）、C=Consistency（一貫性）、I=Isolation（独立性）、D=Durability（永続性）の4つです。',
-        sourcePage: '第2版 p.87（ACID特性）',
-        errata: false
-      },
-      {
-        id: 'q5-2',
-        category: '5',
-        question: '感染したコンピュータや記憶装置内のファイルを暗号化し、復号と引き換えに金銭を要求するマルウェアはどれか。',
-        choices: [
-          'ランサムウェア',
-          'トロイの木馬',
-          'ワーム',
-          'スパム'
-        ],
-        answerIndex: 0,
-        explanation: 'ランサムウェアは、ファイルを暗号化して使用不能にし、復号と引き換えに金銭（ランサム＝身代金）を要求するマルウェアです。',
-        sourcePage: '第2版 p.91（ランサムウェア）',
-        errata: false
-      },
-      {
-        id: 'q5-3',
-        category: '5',
-        question: '保健医療福祉分野の公開鍵基盤の略称で、27種類の国家資格と5種類の管理者資格を証明できる仕組みはどれか。',
-        choices: [
-          'HPKI',
-          'PKI',
-          'ISMS',
-          'CSIRT'
-        ],
-        answerIndex: 0,
-        explanation: 'HPKI（Healthcare Public Key Infrastructure）は、保健医療福祉分野の公開鍵基盤であり、医師・薬剤師・看護師など27種類の国家資格と5種類の管理者資格を証明でき、電子処方箋や電子的な診療情報提供書等に利用されます。',
-        sourcePage: '第2版 p.94（HPKI）',
-        errata: false
-      },
-
-      // --- 6. 医療情報システムの構成と機能（3問） ---
-      {
-        id: 'q6-1',
-        category: '6',
-        question: '厚生労働省が提示する「電子保存の三原則（3基準）」の組合せはどれか。',
-        choices: [
-          '真正性、見読性、保存性',
-          '機密性、完全性、可用性',
-          '正確性、即時性、安全性',
-          '透明性、追跡性、復元性'
-        ],
-        answerIndex: 0,
-        explanation: '電子保存の三原則（3基準）は「真正性」「見読性」「保存性」です。なお、「機密性・完全性・可用性」は情報セキュリティの3要素（CIA）です。',
-        sourcePage: '第2版 p.109（電子保存の三原則）',
-        errata: false
-      },
-      {
-        id: 'q6-2',
-        category: '6',
-        question: '医用画像を蓄積・管理・参照するシステムの略称はどれか。',
-        choices: [
-          'PACS',
-          'RIS',
-          'LIS',
-          'HIS'
-        ],
-        answerIndex: 0,
-        explanation: 'PACS（Picture Archiving and Communication System：医用画像管理システム）は、放射線・内視鏡・超音波などの医用画像を蓄積・管理・参照するシステムです。',
-        sourcePage: '第2版 p.103（PACS）',
-        errata: false
-      },
-      {
-        id: 'q6-3',
-        category: '6',
-        question: '遠隔医療のうち、医療機関間で医師対医師で行われる形態（テレラジオロジーやテレパソロジーなど）はどれか。',
-        choices: [
-          'DtoD',
-          'DtoP',
-          'DtoPwN',
-          'BtoB'
-        ],
-        answerIndex: 0,
-        explanation: 'DtoD（Doctor to Doctor）は、医師対医師で行われる遠隔医療連携の形態で、テレラジオロジー（遠隔放射線診断）やテレパソロジー（遠隔病理診断）などが含まれます。',
-        sourcePage: '第2版 p.106（テレメディスン・DtoD）',
-        errata: false
-      },
-
-      // --- 7. 医療情報の標準化と活用（3問） ---
-      {
-        id: 'q7-1',
-        category: '7',
-        question: '薬価基準収載医薬品コード、YJコード、レセ電算コード、JANコードの4種類を対応付ける管理番号はどれか。',
-        choices: [
-          'HOTコード（HOT番号）',
-          'JLAC10',
-          'Kコード',
-          'ICD-10'
-        ],
-        answerIndex: 0,
-        explanation: 'HOTコード（HOT番号）は、MEDIS-DCが管理・配布している、薬価基準収載医薬品コード・個別医薬品コード（YJコード）・レセプト電算処理システム用コード・流通取引コード（JANコード）の4種類を対応付ける管理番号です。',
-        sourcePage: '第2版 p.114（HOT番号）',
-        errata: false
-      },
-      {
-        id: 'q7-2',
-        category: '7',
-        question: 'HL7 Internationalが策定した、EHRのデータフォーマット（リソース）と交換用APIの規格はどれか。',
-        choices: [
-          'FHIR',
-          'DICOM',
-          'SS-MIX2',
-          'SNOMED-CT'
-        ],
-        answerIndex: 0,
-        explanation: 'FHIR（Fast Healthcare Interoperability Resources）は、EHRのデータフォーマットおよび要素（リソース）を記述する規格と、EHRを交換するためのAPIであり、HL7 Internationalが策定しました。',
-        sourcePage: '第2版 p.115（FHIR）',
-        errata: false
-      },
-      {
-        id: 'q7-3',
-        category: '7',
-        question: 'データの種類と尺度のうち、原点「0」に特別な意味があり加減乗除が可能な尺度はどれか。',
-        choices: [
-          '比尺度（身長・体重など）',
-          '間隔尺度（気温・体温など）',
-          '順序尺度（満足度・順位など）',
-          '名義尺度（性別・血液型など）'
-        ],
-        answerIndex: 0,
-        explanation: '比尺度（比率尺度）は原点「0」が特別な意味（何もない状態）を持ち、加減乗除が可能な尺度です。例として身長、体重、血圧、赤血球数などがあります。',
-        sourcePage: '第2版 p.119（比尺度・表13）',
-        errata: false
-      }
+    // デモ用の汎用サンプル（JSON未読み込み時のフォールバック）
+    const FALLBACK_ENTRIES = [
+      { kind: "glossary", id: 1, category: "ストラテジ系", term: "SWOT分析", aliases: "", description: "自社の強み・弱み（内部環境）と機会・脅威（外部環境）を整理する分析手法。", advanced: "", related: [] },
+      { kind: "glossary", id: 2, category: "マネジメント系", term: "SLA", aliases: "Service Level Agreement", description: "サービス提供者と利用者の間で、品質基準や責任範囲を合意した契約文書。", advanced: "", related: [] },
+      { kind: "glossary", id: 3, category: "テクノロジ系", term: "SQLインジェクション", aliases: "", description: "入力値に不正なSQL文を混入させ、データベースを不正操作する攻撃手法。", advanced: "", related: [] },
+      { kind: "glossary", id: 4, category: "テクノロジ系", term: "正規化", aliases: "", description: "データベースの冗長性を排除し、データの一貫性を保つための設計手法。", advanced: "", related: [] },
+      { kind: "glossary", id: 5, category: "ストラテジ系", term: "BCP", aliases: "事業継続計画", description: "災害や障害が発生した際に、重要業務を継続・早期復旧するための計画。", advanced: "", related: [] },
+      { kind: "glossary", id: 6, category: "マネジメント系", term: "WBS", aliases: "Work Breakdown Structure", description: "プロジェクトの作業を階層的に分解して整理する計画手法。", advanced: "", related: [] }
     ];
 
-    // --- アプリ状態管理 ---
-    let selectedCount = '10'; // '5', '10', 'ALL'
-    let quizList = [];
-    let currentIndex = 0;
-    let score = 0;
-    let wrongAnswers = [];
-    let isAnswered = false;
+    const state = {
+      sourceEntries: [...FALLBACK_ENTRIES],
+      excludedCount: 0,
+      isUsingJson: false,
+      examMeta: { title: "汎用 資格試験クイズ", source: "", date: "", passRate: 75, timeLimitMin: 60, mockCount: 80 },
+      sessionType: "practice", // "practice" | "mock"
+      sessionPassRate: 75,
+      sessionTimeLimitSec: 0,
+      sessionQuestions: [],
+      currentIndex: 0,
+      score: 0,
+      answered: false,
+      history: [],
+      elapsedSec: 0,
+      timerId: null
+    };
 
-    // --- DOM要素 ---
-    const startScreen = document.getElementById('start-screen');
-    const quizScreen = document.getElementById('quiz-screen');
-    const resultScreen = document.getElementById('result-screen');
+    const el = {
+      headerTitle: document.getElementById("headerTitle"),
+      headerMeta: document.getElementById("headerMeta"),
+      footerSource: document.getElementById("footerSource"),
+      errataNote: document.getElementById("errataNote"),
+      statusDot: document.getElementById("statusDot"),
+      statusTitle: document.getElementById("statusTitle"),
+      statusDetail: document.getElementById("statusDetail"),
+      jsonFileInput: document.getElementById("jsonFileInput"),
+      statsBtn: document.getElementById("statsBtn"),
+      homeBtn: document.getElementById("homeBtn"),
+      resumeBanner: document.getElementById("resumeBanner"),
+      resumeDetail: document.getElementById("resumeDetail"),
+      resumeBtn: document.getElementById("resumeBtn"),
+      discardResumeBtn: document.getElementById("discardResumeBtn"),
+      startScreen: document.getElementById("startScreen"),
+      quizScreen: document.getElementById("quizScreen"),
+      resultScreen: document.getElementById("resultScreen"),
+      examPresetSelect: document.getElementById("examPresetSelect"),
+      mockPresetBadge: document.getElementById("mockPresetBadge"),
+      mockCountInput: document.getElementById("mockCountInput"),
+      mockTimeInput: document.getElementById("mockTimeInput"),
+      mockPassInput: document.getElementById("mockPassInput"),
+      startMockBtn: document.getElementById("startMockBtn"),
+      categorySelect: document.getElementById("categorySelect"),
+      modeSelect: document.getElementById("modeSelect"),
+      countSelect: document.getElementById("countSelect"),
+      shuffleChoices: document.getElementById("shuffleChoices"),
+      maskAnswer: document.getElementById("maskAnswer"),
+      startBtn: document.getElementById("startBtn"),
+      sessionTypeBadge: document.getElementById("sessionTypeBadge"),
+      progressText: document.getElementById("progressText"),
+      timerText: document.getElementById("timerText"),
+      scoreText: document.getElementById("scoreText"),
+      progressBar: document.getElementById("progressBar"),
+      questionCategory: document.getElementById("questionCategory"),
+      questionModeBadge: document.getElementById("questionModeBadge"),
+      pauseBtn: document.getElementById("pauseBtn"),
+      finishBtn: document.getElementById("finishBtn"),
+      questionText: document.getElementById("questionText"),
+      choicesContainer: document.getElementById("choicesContainer"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackExplanation: document.getElementById("feedbackExplanation"),
+      feedbackGlossaryRef: document.getElementById("feedbackGlossaryRef"),
+      nextBtn: document.getElementById("nextBtn"),
+      resultBadge: document.getElementById("resultBadge"),
+      resultTitle: document.getElementById("resultTitle"),
+      resultSummary: document.getElementById("resultSummary"),
+      resultMeta: document.getElementById("resultMeta"),
+      reviewWrongBtn: document.getElementById("reviewWrongBtn"),
+      retryBtn: document.getElementById("retryBtn"),
+      backToStartBtn: document.getElementById("backToStartBtn"),
+      categoryScoreCard: document.getElementById("categoryScoreCard"),
+      categoryScoreList: document.getElementById("categoryScoreList"),
+      resultBreakdown: document.getElementById("resultBreakdown"),
+      statsModal: document.getElementById("statsModal"),
+      closeStatsBtn: document.getElementById("closeStatsBtn"),
+      statTotalAnswered: document.getElementById("statTotalAnswered"),
+      statTotalCorrect: document.getElementById("statTotalCorrect"),
+      statOverallRate: document.getElementById("statOverallRate"),
+      statCategoryList: document.getElementById("statCategoryList"),
+      statMockHistory: document.getElementById("statMockHistory"),
+      resetStatsBtn: document.getElementById("resetStatsBtn")
+    };
 
-    const categorySelect = document.getElementById('category-select');
-    const countBtns = document.querySelectorAll('.count-btn');
-    const startBtn = document.getElementById('start-btn');
-    const headerHomeLink = document.getElementById('header-home-link');
-    const quitBtn = document.getElementById('quit-btn');
-
-    const questionCounter = document.getElementById('question-counter');
-    const questionCategoryBadge = document.getElementById('question-category-badge');
-    const progressBar = document.getElementById('progress-bar');
-    const questionBadges = document.getElementById('question-badges');
-    const questionText = document.getElementById('question-text');
-    const choicesContainer = document.getElementById('choices-container');
-    const explanationBox = document.getElementById('explanation-box');
-    const resultBadge = document.getElementById('result-badge');
-    const sourcePageBadge = document.getElementById('source-page-badge');
-    const explanationText = document.getElementById('explanation-text');
-    const nextBtn = document.getElementById('next-btn');
-    const nextBtnLabel = document.getElementById('next-btn-label');
-
-    const passIconContainer = document.getElementById('pass-icon-container');
-    const resultTitle = document.getElementById('result-title');
-    const resultSubtitle = document.getElementById('result-subtitle');
-    const resultRate = document.getElementById('result-rate');
-    const resultScore = document.getElementById('result-score');
-    const resultBar = document.getElementById('result-bar');
-    const reviewBtn = document.getElementById('review-btn');
-    const retryBtn = document.getElementById('retry-btn');
-    const backHomeBtn = document.getElementById('back-home-btn');
-    const wrongListCard = document.getElementById('wrong-list-card');
-    const wrongList = document.getElementById('wrong-list');
-
-    // --- ユーティリティ：配列シャッフル（Fisher-Yates） ---
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -747,259 +416,887 @@
       return copy;
     }
 
-    // --- 画面切り替え ---
-    function showScreen(screenEl) {
-      startScreen.classList.add('hidden');
-      quizScreen.classList.add('hidden');
-      resultScreen.classList.add('hidden');
-      screenEl.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function normalizeText(value) {
+      return String(value ?? "").replace(/\s+/g, " ").trim();
     }
 
-    // --- 出題数ボタンの選択UI ---
-    countBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedCount = btn.dataset.count;
-        countBtns.forEach(b => {
-          b.className = 'count-btn py-3 px-3 rounded-xl border text-sm font-semibold transition border-slate-300 bg-slate-50 text-slate-700 hover:border-sky-400 cursor-pointer';
-        });
-        btn.className = 'count-btn py-3 px-3 rounded-xl border text-sm font-semibold transition border-sky-600 bg-sky-600 text-white shadow-sm cursor-pointer';
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerDisplay() {
+      if (state.sessionType === "mock" && state.sessionTimeLimitSec > 0) {
+        el.timerText.textContent = `${formatTime(state.elapsedSec)} / ${formatTime(state.sessionTimeLimitSec)}`;
+        if (state.elapsedSec >= state.sessionTimeLimitSec) {
+          el.timerText.className = "text-xs font-mono font-bold text-rose-600";
+        } else {
+          el.timerText.className = "text-xs font-mono text-slate-500";
+        }
+      } else {
+        el.timerText.textContent = formatTime(state.elapsedSec);
+        el.timerText.className = "text-xs font-mono text-slate-500";
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      state.timerId = setInterval(() => {
+        state.elapsedSec += 1;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    // --- プリセット連動 ---
+    function updateMockBadge() {
+      const c = Number(el.mockCountInput.value) || 80;
+      const t = Number(el.mockTimeInput.value) || 60;
+      const p = Number(el.mockPassInput.value) || 75;
+      el.mockPresetBadge.textContent = `${c}問 / ${t}分 / 合格${p}%`;
+    }
+
+    el.examPresetSelect.addEventListener("change", () => {
+      const preset = EXAM_PRESETS[el.examPresetSelect.value];
+      if (preset) {
+        el.mockCountInput.value = preset.count;
+        el.mockTimeInput.value = preset.timeMin;
+        el.mockPassInput.value = preset.passRate;
+      }
+      updateMockBadge();
+    });
+    [el.mockCountInput, el.mockTimeInput, el.mockPassInput].forEach((inp) => {
+      inp.addEventListener("input", () => {
+        el.examPresetSelect.value = "custom";
+        updateMockBadge();
       });
     });
 
-    // --- クイズ開始 ---
-    function startQuiz(customQuestions = null) {
-      if (customQuestions) {
-        quizList = shuffleArray(customQuestions);
-      } else {
-        const cat = categorySelect.value;
-        let pool = cat === 'ALL'
-          ? QUESTIONS
-          : QUESTIONS.filter(q => q.category === cat);
-        pool = shuffleArray(pool);
+    // --- ローカルキャッシュ ---
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STATS_KEY);
+        if (!raw) return { totalAnswered: 0, totalCorrect: 0, byCategory: {}, mockHistory: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          totalAnswered: Number(parsed.totalAnswered) || 0,
+          totalCorrect: Number(parsed.totalCorrect) || 0,
+          byCategory: parsed.byCategory && typeof parsed.byCategory === "object" ? parsed.byCategory : {},
+          mockHistory: Array.isArray(parsed.mockHistory) ? parsed.mockHistory : []
+        };
+      } catch {
+        return { totalAnswered: 0, totalCorrect: 0, byCategory: {}, mockHistory: [] };
+      }
+    }
 
-        if (selectedCount !== 'ALL') {
-          const limit = parseInt(selectedCount, 10);
-          pool = pool.slice(0, Math.min(limit, pool.length));
+    function saveStats(stats) {
+      try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch {}
+    }
+
+    function recordAnswerStat(category, isCorrect) {
+      const stats = loadStats();
+      stats.totalAnswered += 1;
+      if (isCorrect) stats.totalCorrect += 1;
+      if (!stats.byCategory[category]) stats.byCategory[category] = { answered: 0, correct: 0 };
+      stats.byCategory[category].answered += 1;
+      if (isCorrect) stats.byCategory[category].correct += 1;
+      saveStats(stats);
+    }
+
+    function recordMockResult(title, score, total, passRate, elapsedSec) {
+      const stats = loadStats();
+      const rate = total > 0 ? Math.round((score / total) * 100) : 0;
+      stats.mockHistory.unshift({
+        title,
+        date: new Date().toLocaleString("ja-JP"),
+        score,
+        total,
+        rate,
+        passRate,
+        passed: rate >= passRate,
+        elapsedSec
+      });
+      stats.mockHistory = stats.mockHistory.slice(0, 10);
+      saveStats(stats);
+    }
+
+    function saveCurrentSession() {
+      try {
+        localStorage.setItem(SAVED_SESSION_KEY, JSON.stringify({
+          sessionType: state.sessionType,
+          sessionPassRate: state.sessionPassRate,
+          sessionTimeLimitSec: state.sessionTimeLimitSec,
+          sessionQuestions: state.sessionQuestions,
+          currentIndex: state.currentIndex,
+          score: state.score,
+          answered: state.answered,
+          history: state.history,
+          elapsedSec: state.elapsedSec,
+          savedAt: new Date().toLocaleString("ja-JP")
+        }));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function loadSavedSession() {
+      try {
+        const raw = localStorage.getItem(SAVED_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed?.sessionQuestions) || parsed.sessionQuestions.length === 0) return null;
+        return parsed;
+      } catch {
+        return null;
+      }
+    }
+
+    function clearSavedSession() {
+      try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
+      refreshResumeBanner();
+    }
+
+    function refreshResumeBanner() {
+      const saved = loadSavedSession();
+      if (!saved) {
+        el.resumeBanner.classList.add("hidden");
+        return;
+      }
+      const label = saved.sessionType === "mock" ? "模擬試験" : "練習";
+      const answeredCount = Array.isArray(saved.history) ? saved.history.length : 0;
+      el.resumeDetail.textContent = `${label}：${answeredCount} / ${saved.sessionQuestions.length} 問回答済み（正解 ${saved.score} 問・保存日時 ${saved.savedAt}）`;
+      el.resumeBanner.classList.remove("hidden");
+    }
+
+    function renderStatsModal() {
+      const stats = loadStats();
+      const overallRate = stats.totalAnswered > 0
+        ? Math.round((stats.totalCorrect / stats.totalAnswered) * 100)
+        : 0;
+      el.statTotalAnswered.textContent = `${stats.totalAnswered.toLocaleString("ja-JP")}問`;
+      el.statTotalCorrect.textContent = `${stats.totalCorrect.toLocaleString("ja-JP")}問`;
+      el.statOverallRate.textContent = `${overallRate}%`;
+
+      const catEntries = Object.entries(stats.byCategory).sort((a, b) => a[0].localeCompare(b[0], "ja"));
+      el.statCategoryList.innerHTML = catEntries.length === 0
+        ? `<p class="text-xs text-slate-400">まだ回答履歴がありません。</p>`
+        : catEntries.map(([cat, rec]) => {
+            const rate = rec.answered > 0 ? Math.round((rec.correct / rec.answered) * 100) : 0;
+            const barColor = rate >= 75 ? "bg-emerald-500" : rate >= 50 ? "bg-amber-400" : "bg-rose-400";
+            return `
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-medium text-slate-700 truncate pr-2">${escapeHtml(cat)}</span>
+                  <span class="font-semibold text-slate-800 shrink-0">${rate}%（${rec.correct}/${rec.answered}）</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full ${barColor}" style="width: ${rate}%"></div>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      el.statMockHistory.innerHTML = stats.mockHistory.length === 0
+        ? `<p class="text-xs text-slate-400">模擬試験の受験履歴はまだありません。</p>`
+        : stats.mockHistory.map((m) => `
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 bg-slate-50">
+              <span class="text-slate-600">${escapeHtml(m.title || "模試")}｜${escapeHtml(m.date)}（${formatTime(m.elapsedSec || 0)}）</span>
+              <span class="font-bold ${m.passed ? "text-emerald-700" : "text-amber-700"}">
+                ${m.rate}%（${m.score}/${m.total}・基準${m.passRate || 75}%）${m.passed ? "合格圏" : "要復習"}
+              </span>
+            </div>
+          `).join("");
+    }
+
+    // --- 伏せ字処理 ---
+    function maskAnswerInText(description, term, aliases = "") {
+      let text = normalizeText(description).replace(/\s*→[^。]*$/g, "").trim();
+      const targets = new Set();
+      if (term) targets.add(term);
+      if (aliases) {
+        aliases.split(/[\/／、,，:：]/)
+          .map((s) => normalizeText(s))
+          .filter((s) => s.length >= 2)
+          .forEach((s) => targets.add(s));
+      }
+      const sorted = [...targets].sort((a, b) => b.length - a.length);
+      for (const word of sorted) {
+        const escaped = escapeRegExp(word);
+        const isAscii = /^[A-Za-z0-9.\-_ /]+$/.test(word);
+        const regex = isAscii
+          ? new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`, "gi")
+          : new RegExp(escaped, "g");
+        text = text.replace(regex, "【　　】");
+      }
+      text = text.replace(/【　　】\s*[（(][^）)]{1,40}[）)]/g, "【　　】");
+      return text;
+    }
+
+    // --- 汎用JSONメタデータ適用 ---
+    function applyMetaFromJson(data, count) {
+      const title = normalizeText(data.title || data.exam_name || data.name) || "汎用 資格試験クイズ";
+      const source = normalizeText(data.source);
+      const date = normalizeText(data.date || data.version);
+      const note = normalizeText(data.errata_note || data.note);
+
+      state.examMeta.title = title;
+      state.examMeta.source = source;
+      state.examMeta.date = date;
+
+      if (Number(data.mock_count) > 0) el.mockCountInput.value = Number(data.mock_count);
+      if (Number(data.time_limit_min) > 0) el.mockTimeInput.value = Number(data.time_limit_min);
+      if (Number(data.pass_rate) > 0) el.mockPassInput.value = Number(data.pass_rate);
+      updateMockBadge();
+
+      el.headerTitle.textContent = title;
+      const metaParts = [];
+      if (source) metaParts.push(source);
+      if (date) metaParts.push(date);
+      metaParts.push(`全${count.toLocaleString("ja-JP")}問`);
+      el.headerMeta.textContent = metaParts.join(" / ");
+      el.footerSource.textContent = source ? `出典: ${source}` : title;
+      if (note) el.errataNote.textContent = note;
+    }
+
+    // --- 汎用データクレンジング（用語集型 & 4択問題型の両対応） ---
+    function cleanseEntries(rawList) {
+      const cleaned = [];
+      const seenKeys = new Set();
+      let excluded = 0;
+
+      for (const item of rawList) {
+        if (!item || typeof item !== "object") { excluded++; continue; }
+
+        const category = normalizeText(item.category || item.chapter || item.section_title || item.domain) || "一般";
+
+        // 1) 4択問題型 (question + choices + answer/answer_index)
+        if (item.question && Array.isArray(item.choices) && item.choices.length >= 2) {
+          const question = normalizeText(item.question);
+          const choices = item.choices.map((c) => normalizeText(c)).filter(Boolean);
+          let answerIndex = typeof item.answer_index === "number" ? item.answer_index : -1;
+          if (answerIndex < 0 && typeof item.answer === "number") answerIndex = item.answer;
+          if (answerIndex < 0 && typeof item.answer === "string") {
+            const ansStr = normalizeText(item.answer);
+            answerIndex = choices.findIndex((c) => c === ansStr);
+          }
+          if (!question || choices.length < 2 || answerIndex < 0 || answerIndex >= choices.length) {
+            excluded++;
+            continue;
+          }
+          const key = `Q:${question}`;
+          if (seenKeys.has(key)) { excluded++; continue; }
+          seenKeys.add(key);
+
+          cleaned.push({
+            kind: "mcq",
+            id: item.id ?? cleaned.length + 1,
+            category,
+            question,
+            choices,
+            answerIndex,
+            term: choices[answerIndex],
+            aliases: "",
+            description: normalizeText(item.explanation || item.description || ""),
+            advanced: normalizeText(item.advanced || ""),
+            related: Array.isArray(item.related) ? item.related.map((r) => normalizeText(r)).filter(Boolean) : []
+          });
+          continue;
         }
-        quizList = pool;
+
+        // 2) 用語集型 (term + description)
+        const term = normalizeText(item.term);
+        const description = normalizeText(item.description);
+        const isEmpty = !term || !description;
+        const isTooShort = description.length < 10;
+        const isArrowOnly = /^→\s*/.test(description);
+        const isSymbolOnly = /^[\d\s\-・.,、。()（）[\]〇○－]+$/.test(term);
+        const isTableOrFigure = /^(表|図)\s*\d+/.test(term);
+        const isCutDesc = /[、,]$/.test(description);
+        const isBrokenTerm = item.needs_review === true || term.length > 50 || /[、。]$/.test(term);
+
+        if (isEmpty || isTooShort || isArrowOnly || isSymbolOnly || isTableOrFigure || isCutDesc || isBrokenTerm) {
+          excluded++;
+          continue;
+        }
+        const key = `T:${term}`;
+        if (seenKeys.has(key)) { excluded++; continue; }
+        seenKeys.add(key);
+
+        cleaned.push({
+          kind: "glossary",
+          id: item.id ?? cleaned.length + 1,
+          category,
+          term,
+          aliases: normalizeText(item.aliases),
+          description,
+          advanced: normalizeText(item.advanced),
+          related: Array.isArray(item.related) ? item.related.map((r) => normalizeText(r)).filter(Boolean) : []
+        });
+      }
+      return { cleaned, excluded };
+    }
+
+    function applyLoadedJsonData(data, originLabel) {
+      const rawList = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.questions)
+        ? data.questions
+        : Array.isArray(data?.terms)
+        ? data.terms
+        : Array.isArray(data?.entries)
+        ? data.entries
+        : Array.isArray(data?.items)
+        ? data.items
+        : Array.isArray(data?.glossary)
+        ? data.glossary
+        : [];
+
+      const { cleaned, excluded } = cleanseEntries(rawList);
+
+      if (data && typeof data === "object" && !Array.isArray(data)) {
+        applyMetaFromJson(data, cleaned.length);
       }
 
-      currentIndex = 0;
-      score = 0;
-      wrongAnswers = [];
-      showScreen(quizScreen);
+      if (cleaned.length < 2) {
+        state.sourceEntries = [...FALLBACK_ENTRIES];
+        state.excludedCount = excluded;
+        state.isUsingJson = false;
+        el.statusDot.className = "inline-block w-2.5 h-2.5 rounded-full bg-rose-500";
+        el.statusTitle.textContent = "有効な問題データが不足しています（デモ表示中）";
+        el.statusDetail.textContent = `有効: ${cleaned.length}件 / 除外: ${excluded}件。用語集型(term+description) または 4択型(question+choices+answer) のJSONを選択してください。`;
+        refreshCategories();
+        return;
+      }
+
+      state.sourceEntries = cleaned;
+      state.excludedCount = excluded;
+      state.isUsingJson = true;
+
+      const mcqCount = cleaned.filter((e) => e.kind === "mcq").length;
+      const glCount = cleaned.filter((e) => e.kind === "glossary").length;
+      const typeText = mcqCount > 0 && glCount > 0 ? `4択${mcqCount}・用語${glCount}` : mcqCount > 0 ? "4択問題型" : "用語集型";
+
+      el.statusDot.className = "inline-block w-2.5 h-2.5 rounded-full bg-emerald-500";
+      el.statusTitle.textContent = `${originLabel} を読み込みました（${typeText}・${cleaned.length.toLocaleString("ja-JP")}問）`;
+      el.statusDetail.textContent = `参照専用・ノイズ・重複等 ${excluded.toLocaleString("ja-JP")} 件を自動除外済み。`;
+      refreshCategories();
+    }
+
+    async function tryFetchJson() {
+      const candidates = ["./data.json", "./questions.json", "./glossary-v2.json", "./glossary.json"];
+      for (const path of candidates) {
+        try {
+          const res = await fetch(path, { cache: "no-store" });
+          if (!res.ok) continue;
+          const data = await res.json();
+          applyLoadedJsonData(data, path.replace("./", ""));
+          return;
+        } catch {}
+      }
+      state.sourceEntries = [...FALLBACK_ENTRIES];
+      state.isUsingJson = false;
+      el.statusDot.className = "inline-block w-2.5 h-2.5 rounded-full bg-amber-400";
+      el.statusTitle.textContent = "JSONを自動取得できませんでした（デモ問題を表示中）";
+      el.statusDetail.textContent = "右の「JSONファイルを選択」から、変換した用語集型または4択問題型のJSONを選んでください。";
+      refreshCategories();
+    }
+
+    function refreshCategories() {
+      const currentValue = el.categorySelect.value || "ALL";
+      const categories = [...new Set(state.sourceEntries.map((e) => e.category))];
+      el.categorySelect.innerHTML = "";
+
+      const allOpt = document.createElement("option");
+      allOpt.value = "ALL";
+      allOpt.textContent = `全分野（${state.sourceEntries.length}問）`;
+      el.categorySelect.appendChild(allOpt);
+
+      categories.forEach((cat) => {
+        const count = state.sourceEntries.filter((e) => e.category === cat).length;
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${cat}（${count}問）`;
+        el.categorySelect.appendChild(opt);
+      });
+
+      if ([...el.categorySelect.options].some((o) => o.value === currentValue)) {
+        el.categorySelect.value = currentValue;
+      }
+    }
+
+    function showScreen(name) {
+      el.startScreen.classList.toggle("hidden", name !== "start");
+      el.quizScreen.classList.toggle("hidden", name !== "quiz");
+      el.resultScreen.classList.toggle("hidden", name !== "result");
+      el.homeBtn.classList.toggle("hidden", name === "start");
+      if (name !== "quiz") stopTimer();
+      if (name === "start") refreshResumeBanner();
+    }
+
+    function truncateText(text, max = 110) {
+      return text.length > max ? text.slice(0, max) + "…" : text;
+    }
+
+    function buildQuestionFromEntry(entry, allPool, modeSetting, shuffleChoices, doMask) {
+      // 4択問題型
+      if (entry.kind === "mcq") {
+        const rawChoices = entry.choices.map((text, idx) => ({ text, isCorrect: idx === entry.answerIndex }));
+        const finalChoices = shuffleChoices ? shuffleArray(rawChoices) : rawChoices;
+        return {
+          kind: "mcq",
+          id: entry.id,
+          category: entry.category,
+          term: entry.term,
+          aliases: "",
+          description: entry.description || `正解: ${entry.term}`,
+          advanced: entry.advanced,
+          related: entry.related,
+          mode: "mcq",
+          question: entry.question,
+          shuffledChoices: finalChoices,
+          correctIndex: finalChoices.findIndex((c) => c.isCorrect)
+        };
+      }
+
+      // 用語集型
+      const glossaryPool = allPool.filter((e) => e.kind === "glossary");
+      const sameCat = glossaryPool.filter((e) => e.term !== entry.term && e.category === entry.category);
+      const others = glossaryPool.filter((e) => e.term !== entry.term && e.category !== entry.category);
+      const distractorPool = [...shuffleArray(sameCat), ...shuffleArray(others)];
+      const distractors = distractorPool.slice(0, 3);
+
+      const mode = modeSetting === "mixed"
+        ? (Math.random() < 0.5 ? "descToTerm" : "termToDesc")
+        : modeSetting;
+
+      const isTermToDesc = mode === "termToDesc";
+      const displayDesc = doMask
+        ? maskAnswerInText(entry.description, entry.term, entry.aliases)
+        : normalizeText(entry.description).replace(/\s*→[^。]*$/g, "").trim();
+
+      const prompt = isTermToDesc
+        ? `次の用語の説明として最も適切なものはどれか。\n「${entry.term}」`
+        : `次の説明に当てはまる用語はどれか。\n\n${displayDesc}`;
+
+      const rawChoices = [
+        { text: isTermToDesc ? truncateText(displayDesc, 110) : entry.term, isCorrect: true },
+        ...distractors.map((d) => ({
+          text: isTermToDesc
+            ? truncateText(doMask ? maskAnswerInText(d.description, d.term, d.aliases) : normalizeText(d.description), 110)
+            : d.term,
+          isCorrect: false
+        }))
+      ];
+
+      const finalChoices = shuffleChoices ? shuffleArray(rawChoices) : rawChoices;
+      return {
+        kind: "glossary",
+        id: entry.id,
+        category: entry.category,
+        term: entry.term,
+        aliases: entry.aliases,
+        description: entry.description,
+        advanced: entry.advanced,
+        related: entry.related,
+        mode,
+        question: prompt,
+        shuffledChoices: finalChoices,
+        correctIndex: finalChoices.findIndex((c) => c.isCorrect)
+      };
+    }
+
+    function selectBalancedMockEntries(allEntries, targetCount) {
+      const actualTarget = Math.min(targetCount, allEntries.length);
+      const byCat = new Map();
+      for (const e of allEntries) {
+        if (!byCat.has(e.category)) byCat.set(e.category, []);
+        byCat.get(e.category).push(e);
+      }
+      const cats = [...byCat.keys()];
+      const shuffledByCat = new Map(cats.map((c) => [c, shuffleArray(byCat.get(c))]));
+      const baseQuota = Math.floor(actualTarget / Math.max(cats.length, 1));
+      const selected = [];
+      const leftovers = [];
+
+      for (const c of cats) {
+        const list = shuffledByCat.get(c);
+        selected.push(...list.slice(0, baseQuota));
+        leftovers.push(...list.slice(baseQuota));
+      }
+      if (selected.length < actualTarget) {
+        selected.push(...shuffleArray(leftovers).slice(0, actualTarget - selected.length));
+      }
+      return shuffleArray(selected);
+    }
+
+    function startQuiz(customEntries = null, sessionType = "practice") {
+      const cat = el.categorySelect.value;
+      const mode = sessionType === "mock" ? "mixed" : el.modeSelect.value;
+      const shuffleChoices = sessionType === "mock" ? true : el.shuffleChoices.checked;
+      const doMask = el.maskAnswer.checked;
+
+      let selectedEntries;
+      if (customEntries) {
+        selectedEntries = shuffleArray(customEntries);
+        state.sessionPassRate = Number(el.mockPassInput.value) || 75;
+        state.sessionTimeLimitSec = 0;
+      } else if (sessionType === "mock") {
+        const target = Math.max(1, Number(el.mockCountInput.value) || 80);
+        selectedEntries = selectBalancedMockEntries(state.sourceEntries, target);
+        state.sessionPassRate = Math.min(100, Math.max(1, Number(el.mockPassInput.value) || 75));
+        state.sessionTimeLimitSec = Math.max(0, Number(el.mockTimeInput.value) || 60) * 60;
+      } else {
+        const basePool = cat === "ALL" ? state.sourceEntries : state.sourceEntries.filter((e) => e.category === cat);
+        const shuffledPool = shuffleArray(basePool);
+        const countVal = el.countSelect.value;
+        selectedEntries = countVal === "ALL" ? shuffledPool : shuffledPool.slice(0, Number(countVal));
+        state.sessionPassRate = Number(el.mockPassInput.value) || 75;
+        state.sessionTimeLimitSec = 0;
+      }
+
+      state.sessionType = sessionType;
+      state.sessionQuestions = selectedEntries.map((entry) =>
+        buildQuestionFromEntry(entry, state.sourceEntries, mode, shuffleChoices, doMask)
+      );
+      state.currentIndex = 0;
+      state.score = 0;
+      state.answered = false;
+      state.history = [];
+      state.elapsedSec = 0;
+
+      showScreen("quiz");
+      startTimer();
       renderQuestion();
     }
 
-    // --- 問題レンダリング ---
-    function renderQuestion() {
-      isAnswered = false;
-      const q = quizList[currentIndex];
-
-      // 選択肢をシャッフルして正解インデックスを追跡
-      const indexedChoices = q.choices.map((text, idx) => ({
-        text,
-        isCorrect: idx === q.answerIndex
-      }));
-      const shuffledChoices = shuffleArray(indexedChoices);
-
-      // ヘッダー・進捗
-      questionCounter.textContent = `第 ${currentIndex + 1} 問 / ${quizList.length} 問`;
-      questionCategoryBadge.textContent = CATEGORIES[q.category] || '分野';
-      const progressPct = ((currentIndex + 1) / quizList.length) * 100;
-      progressBar.style.width = `${progressPct}%`;
-
-      // バッジ
-      questionBadges.innerHTML = '';
-      if (q.errata) {
-        const badge = document.createElement('span');
-        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300';
-        badge.textContent = '訂正表（250424）反映';
-        questionBadges.appendChild(badge);
+    function resumeSavedQuiz() {
+      const saved = loadSavedSession();
+      if (!saved) return;
+      state.sessionType = saved.sessionType || "practice";
+      state.sessionPassRate = saved.sessionPassRate || 75;
+      state.sessionTimeLimitSec = saved.sessionTimeLimitSec || 0;
+      state.sessionQuestions = saved.sessionQuestions;
+      state.currentIndex = Math.min(saved.currentIndex || 0, saved.sessionQuestions.length - 1);
+      state.score = saved.score || 0;
+      state.history = Array.isArray(saved.history) ? saved.history : [];
+      state.elapsedSec = saved.elapsedSec || 0;
+      if (saved.answered && state.currentIndex + 1 < state.sessionQuestions.length) {
+        state.currentIndex += 1;
       }
-
-      // 問題文
-      questionText.textContent = q.question;
-
-      // 選択肢ボタン生成
-      choicesContainer.innerHTML = '';
-      shuffledChoices.forEach((choice, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.index = idx;
-        btn.dataset.correct = choice.isCorrect ? 'true' : 'false';
-        btn.className = 'choice-btn w-full text-left flex items-start gap-3 p-4 rounded-xl border-2 border-slate-200 bg-slate-50/70 hover:border-sky-400 hover:bg-sky-50/60 transition cursor-pointer';
-
-        const keyBadge = document.createElement('span');
-        keyBadge.className = 'key-badge shrink-0 w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-600 font-bold text-xs flex items-center justify-center mt-0.5';
-        keyBadge.textContent = idx + 1;
-
-        const textSpan = document.createElement('span');
-        textSpan.className = 'text-sm sm:text-base font-medium text-slate-800 leading-snug';
-        textSpan.textContent = choice.text;
-
-        btn.appendChild(keyBadge);
-        btn.appendChild(textSpan);
-
-        btn.addEventListener('click', () => handleAnswer(btn, q, shuffledChoices));
-        choicesContainer.appendChild(btn);
-      });
-
-      // 解説・次へボタンを非表示
-      explanationBox.classList.add('hidden');
-      nextBtn.classList.add('hidden');
+      state.answered = false;
+      showScreen("quiz");
+      startTimer();
+      renderQuestion();
     }
 
-    // --- 回答処理 ---
-    function handleAnswer(selectedBtn, q, shuffledChoices) {
-      if (isAnswered) return;
-      isAnswered = true;
+    function updateQuizScoreDisplay() {
+      const answeredCount = state.history.length;
+      const rate = answeredCount > 0 ? Math.round((state.score / answeredCount) * 100) : 0;
+      el.scoreText.textContent = `正解: ${state.score}（正答率 ${rate}%）`;
+    }
 
-      const isCorrect = selectedBtn.dataset.correct === 'true';
-      const allBtns = choicesContainer.querySelectorAll('.choice-btn');
+    function renderQuestion() {
+      const q = state.sessionQuestions[state.currentIndex];
+      const total = state.sessionQuestions.length;
+      state.answered = false;
 
-      allBtns.forEach(btn => {
+      el.sessionTypeBadge.textContent = state.sessionType === "mock" ? "模擬試験" : "練習";
+      el.sessionTypeBadge.className = state.sessionType === "mock"
+        ? "px-2 py-0.5 text-xs font-semibold rounded-md bg-indigo-100 text-indigo-800"
+        : "px-2 py-0.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700";
+
+      el.progressText.textContent = `第 ${state.currentIndex + 1} / ${total} 問`;
+      updateQuizScoreDisplay();
+      el.progressBar.style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      el.questionCategory.textContent = q.category;
+      el.questionModeBadge.textContent = q.mode === "mcq" ? "4択問題" : q.mode === "termToDesc" ? "用語 → 解説" : "解説 → 用語";
+      el.questionText.textContent = q.question;
+
+      el.feedbackBox.classList.add("hidden");
+      el.nextBtn.classList.add("hidden");
+      el.choicesContainer.innerHTML = "";
+
+      q.shuffledChoices.forEach((choice, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn w-full text-left px-4 py-3 rounded-xl border border-slate-300 bg-white hover:border-blue-400 hover:bg-blue-50/40 transition flex items-center gap-3";
+        const badge = document.createElement("span");
+        badge.className = "w-6 h-6 rounded-full border border-slate-300 text-xs font-semibold flex items-center justify-center shrink-0";
+        badge.textContent = String(idx + 1);
+        const label = document.createElement("span");
+        label.className = "text-sm sm:text-base text-slate-800";
+        label.textContent = choice.text;
+        btn.append(badge, label);
+        btn.addEventListener("click", () => handleAnswer(idx));
+        el.choicesContainer.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.sessionQuestions[state.currentIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+      if (isCorrect) state.score += 1;
+
+      state.history.push({ question: q, selectedIndex, isCorrect });
+      recordAnswerStat(q.category, isCorrect);
+
+      const buttons = el.choicesContainer.querySelectorAll(".choice-btn");
+      buttons.forEach((btn, idx) => {
         btn.disabled = true;
-        btn.classList.remove('hover:border-sky-400', 'hover:bg-sky-50/60', 'cursor-pointer');
-        btn.classList.add('cursor-default');
-
-        const badge = btn.querySelector('.key-badge');
-        if (btn.dataset.correct === 'true') {
-          btn.classList.remove('border-slate-200', 'bg-slate-50/70');
-          btn.classList.add('border-emerald-500', 'bg-emerald-50');
-          badge.classList.remove('bg-white', 'border-slate-300', 'text-slate-600');
-          badge.classList.add('bg-emerald-500', 'border-emerald-500', 'text-white');
-        } else if (btn === selectedBtn && !isCorrect) {
-          btn.classList.remove('border-slate-200', 'bg-slate-50/70');
-          btn.classList.add('border-rose-500', 'bg-rose-50');
-          badge.classList.remove('bg-white', 'border-slate-300', 'text-slate-600');
-          badge.classList.add('bg-rose-500', 'border-rose-500', 'text-white');
+        btn.classList.remove("hover:border-blue-400", "hover:bg-blue-50/40");
+        if (idx === q.correctIndex) {
+          btn.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-950");
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add("border-rose-500", "bg-rose-50", "text-rose-950");
         } else {
-          btn.classList.add('opacity-60');
+          btn.classList.add("opacity-65");
         }
       });
 
-      if (isCorrect) {
-        score++;
-        explanationBox.className = 'mt-6 rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 animate-fade-in';
-        resultBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white';
-        resultBadge.textContent = '○ 正解！';
-      } else {
-        wrongAnswers.push(q);
-        explanationBox.className = 'mt-6 rounded-xl border border-rose-200 bg-rose-50/70 p-5 animate-fade-in';
-        resultBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white';
-        resultBadge.textContent = '× 不正解';
-      }
+      updateQuizScoreDisplay();
+      el.feedbackBox.classList.remove("hidden");
+      el.feedbackBox.className = `rounded-xl border p-4 space-y-2 ${isCorrect ? "border-emerald-300 bg-emerald-50" : "border-rose-300 bg-rose-50"}`;
+      el.feedbackTitle.textContent = isCorrect ? `正解です！（${q.term}）` : `不正解（正解: ${q.term}）`;
+      el.feedbackTitle.className = `font-bold text-sm ${isCorrect ? "text-emerald-800" : "text-rose-800"}`;
 
-      sourcePageBadge.textContent = `出典：${q.sourcePage}`;
-      explanationText.textContent = q.explanation;
+      const expLines = [q.description];
+      if (q.advanced) expLines.push(`【補足】${q.advanced}`);
+      el.feedbackExplanation.textContent = expLines.join("\n");
 
-      nextBtnLabel.textContent = currentIndex + 1 < quizList.length ? '次の問題へ' : '結果を見る';
-      nextBtn.classList.remove('hidden');
+      const metaParts = [`ID: ${q.id}`];
+      if (q.aliases) metaParts.push(`別名・略称: ${q.aliases}`);
+      if (q.related?.length) metaParts.push(`関連語: ${q.related.join("、")}`);
+      el.feedbackGlossaryRef.textContent = metaParts.join(" / ");
+
+      el.nextBtn.textContent = state.currentIndex + 1 === state.sessionQuestions.length ? "結果を見る" : "次の問題へ";
+      el.nextBtn.classList.remove("hidden");
     }
 
-    // --- 次の問題へ ---
-    function goNext() {
-      if (currentIndex + 1 < quizList.length) {
-        currentIndex++;
+    function nextStep() {
+      if (!state.answered) return;
+      if (state.currentIndex + 1 < state.sessionQuestions.length) {
+        state.currentIndex += 1;
         renderQuestion();
       } else {
-        showResult();
+        finishAndRenderResult(false);
       }
     }
 
-    // --- 結果画面表示 ---
-    function showResult() {
-      showScreen(resultScreen);
+    function finishAndRenderResult(isEarlyFinish = false) {
+      stopTimer();
+      clearSavedSession();
+      showScreen("result");
 
-      const total = quizList.length;
-      const rate = Math.round((score / total) * 100);
-      const passed = rate >= 75;
+      const answeredTotal = state.history.length;
+      const plannedTotal = state.sessionQuestions.length;
+      const denom = isEarlyFinish ? answeredTotal : plannedTotal;
+      const rate = denom > 0 ? Math.round((state.score / denom) * 100) : 0;
+      const passRate = state.sessionPassRate || 75;
+      const passed = denom > 0 && rate >= passRate;
 
-      resultRate.textContent = `${rate}%`;
-      resultScore.textContent = `(${score} / ${total} 問正解)`;
-      resultBar.style.width = `${rate}%`;
-
-      if (passed) {
-        passIconContainer.className = 'w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4';
-        passIconContainer.innerHTML = `<svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
-        resultTitle.textContent = '合格基準（75%）クリア！';
-        resultSubtitle.textContent = 'おめでとうございます！素晴らしい理解度です。';
-        resultBar.className = 'h-full rounded-full transition-all duration-700 bg-gradient-to-r from-emerald-500 to-teal-500';
-      } else {
-        passIconContainer.className = 'w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4';
-        passIconContainer.innerHTML = `<svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
-        resultTitle.textContent = 'あと少しで合格基準（75%）！';
-        resultSubtitle.textContent = '間違えた問題を復習して、再挑戦してみましょう。';
-        resultBar.className = 'h-full rounded-full transition-all duration-700 bg-gradient-to-r from-amber-400 to-orange-500';
+      if (state.sessionType === "mock" && !isEarlyFinish && answeredTotal > 0) {
+        recordMockResult(state.examMeta.title, state.score, denom, passRate, state.elapsedSec);
       }
 
-      // 間違えた問題リスト
-      if (wrongAnswers.length > 0) {
-        reviewBtn.classList.remove('hidden');
-        wrongListCard.classList.remove('hidden');
-        wrongList.innerHTML = '';
+      const modeLabel = state.sessionType === "mock" ? "模擬試験" : "練習";
+      el.resultBadge.textContent = denom === 0
+        ? "未回答で終了"
+        : passed
+        ? `${modeLabel}：合格基準（${passRate}%）達成`
+        : `${modeLabel}：要復習（${passRate}%未満）`;
+      el.resultBadge.className = `inline-block px-3 py-1 rounded-full text-xs font-semibold ${
+        denom === 0 ? "bg-slate-100 text-slate-700" : passed ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
+      }`;
+      el.resultTitle.textContent = `正答率 ${rate}%（${state.score} / ${denom} 問）`;
+      el.resultSummary.textContent = denom === 0
+        ? "回答済みの問題がありません。"
+        : passed
+        ? `合格基準（${passRate}%）を満たしています。`
+        : `間違えた問題や正答率の低い分野を中心に復習して、${passRate}%以上を目指しましょう。`;
 
-        wrongAnswers.forEach((q, idx) => {
-          const item = document.createElement('div');
-          item.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/70';
+      const earlyNote = isEarlyFinish && answeredTotal < plannedTotal ? `（全${plannedTotal}問中 ${answeredTotal}問で途中終了）` : "";
+      el.resultMeta.textContent = `所要時間: ${formatTime(state.elapsedSec)} ${earlyNote}`.trim();
 
-          const catLine = document.createElement('div');
-          catLine.className = 'flex items-center gap-2 flex-wrap mb-1.5';
-          catLine.innerHTML = `<span class="text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">${CATEGORIES[q.category]}</span>` +
-            (q.errata ? `<span class="text-xs font-semibold text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full">訂正表反映</span>` : '');
+      const wrongItems = state.history.filter((h) => !h.isCorrect);
+      el.reviewWrongBtn.classList.toggle("hidden", wrongItems.length === 0);
 
-          const qEl = document.createElement('p');
-          qEl.className = 'text-sm font-bold text-slate-900 mb-1.5';
-          qEl.textContent = `Q${idx + 1}. ${q.question}`;
-
-          const aEl = document.createElement('p');
-          aEl.className = 'text-sm font-semibold text-emerald-700 mb-1';
-          aEl.textContent = `正解：${q.choices[q.answerIndex]}`;
-
-          const expEl = document.createElement('p');
-          expEl.className = 'text-xs sm:text-sm text-slate-600 leading-relaxed';
-          expEl.textContent = `${q.explanation}（出典：${q.sourcePage}）`;
-
-          item.appendChild(catLine);
-          item.appendChild(qEl);
-          item.appendChild(aEl);
-          item.appendChild(expEl);
-          wrongList.appendChild(item);
-        });
-      } else {
-        reviewBtn.classList.add('hidden');
-        wrongListCard.classList.add('hidden');
+      const catMap = new Map();
+      for (const item of state.history) {
+        const c = item.question.category;
+        if (!catMap.has(c)) catMap.set(c, { correct: 0, total: 0 });
+        const rec = catMap.get(c);
+        rec.total += 1;
+        if (item.isCorrect) rec.correct += 1;
       }
+
+      if (catMap.size === 0) {
+        el.categoryScoreCard.classList.add("hidden");
+      } else {
+        el.categoryScoreCard.classList.remove("hidden");
+        const sortedCats = [...catMap.entries()].sort((a, b) => a[0].localeCompare(b[0], "ja"));
+        el.categoryScoreList.innerHTML = sortedCats.map(([cat, rec]) => {
+          const catRate = Math.round((rec.correct / rec.total) * 100);
+          const barColor = catRate >= passRate ? "bg-emerald-500" : catRate >= 50 ? "bg-amber-400" : "bg-rose-400";
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-medium text-slate-700">${escapeHtml(cat)}</span>
+                <span class="font-semibold text-slate-900">${catRate}%（${rec.correct} / ${rec.total} 問）</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${barColor}" style="width: ${catRate}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      el.resultBreakdown.innerHTML = state.history.map((item, idx) => {
+        const q = item.question;
+        const userChoice = q.shuffledChoices[item.selectedIndex]?.text ?? "-";
+        const correctChoice = q.shuffledChoices[q.correctIndex].text;
+        return `
+          <div class="bg-white rounded-xl border ${item.isCorrect ? "border-emerald-200" : "border-rose-200"} p-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-500">Q${idx + 1}・${escapeHtml(q.category)}（${escapeHtml(q.term)}）</span>
+              <span class="font-bold ${item.isCorrect ? "text-emerald-700" : "text-rose-700"}">${item.isCorrect ? "正解" : "不正解"}</span>
+            </div>
+            <p class="font-semibold text-sm text-slate-900 whitespace-pre-line">${escapeHtml(q.question)}</p>
+            <p class="text-xs text-slate-600">あなたの回答: ${escapeHtml(userChoice)} / 正解: <span class="font-semibold text-slate-900">${escapeHtml(correctChoice)}</span></p>
+            <p class="text-xs text-slate-500">${escapeHtml(q.description)}</p>
+          </div>
+        `;
+      }).join("");
     }
 
-    // --- イベントリスナー ---
-    startBtn.addEventListener('click', () => startQuiz());
-    nextBtn.addEventListener('click', goNext);
-    quitBtn.addEventListener('click', () => showScreen(startScreen));
-    headerHomeLink.addEventListener('click', () => showScreen(startScreen));
-    retryBtn.addEventListener('click', () => startQuiz());
-    backHomeBtn.addEventListener('click', () => showScreen(startScreen));
-    reviewBtn.addEventListener('click', () => {
-      if (wrongAnswers.length > 0) {
-        startQuiz([...wrongAnswers]);
+    // --- イベント登録 ---
+    el.jsonFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        applyLoadedJsonData(JSON.parse(text), file.name);
+      } catch {
+        el.statusDot.className = "inline-block w-2.5 h-2.5 rounded-full bg-rose-500";
+        el.statusTitle.textContent = "JSONの解析に失敗しました";
+        el.statusDetail.textContent = "ファイル形式が正しい JSON か確認してください。";
+      } finally {
+        e.target.value = "";
       }
     });
 
-    // キーボードショートカット（1〜4キーで回答、Enterで次へ）
-    document.addEventListener('keydown', (e) => {
-      if (quizScreen.classList.contains('hidden')) return;
+    el.startBtn.addEventListener("click", () => startQuiz(null, "practice"));
+    el.startMockBtn.addEventListener("click", () => startQuiz(null, "mock"));
+    el.nextBtn.addEventListener("click", nextStep);
+    el.retryBtn.addEventListener("click", () => startQuiz(null, state.sessionType));
+    el.backToStartBtn.addEventListener("click", () => showScreen("start"));
+    el.homeBtn.addEventListener("click", () => {
+      if (!el.quizScreen.classList.contains("hidden")) saveCurrentSession();
+      showScreen("start");
+    });
 
-      if (!isAnswered && ['1', '2', '3', '4'].includes(e.key)) {
-        const idx = parseInt(e.key, 10) - 1;
-        const targetBtn = choicesContainer.querySelector(`.choice-btn[data-index="${idx}"]`);
-        if (targetBtn) targetBtn.click();
-      } else if (isAnswered && (e.key === 'Enter' || e.key === ' ')) {
+    el.pauseBtn.addEventListener("click", () => {
+      stopTimer();
+      const ok = saveCurrentSession();
+      showScreen("start");
+      if (!ok) alert("ブラウザのキャッシュ保存に失敗しました。プライベートブラウズ設定をご確認ください。");
+    });
+
+    el.finishBtn.addEventListener("click", () => {
+      const answeredCount = state.history.length;
+      const msg = answeredCount === 0
+        ? "まだ1問も回答していません。クイズを終了しますか？"
+        : `現在 ${answeredCount} 問回答済みです。ここで終了して正答率を表示しますか？`;
+      if (confirm(msg)) finishAndRenderResult(true);
+    });
+
+    el.resumeBtn.addEventListener("click", resumeSavedQuiz);
+    el.discardResumeBtn.addEventListener("click", () => {
+      if (confirm("保存されている中断データを破棄しますか？")) clearSavedSession();
+    });
+
+    el.reviewWrongBtn.addEventListener("click", () => {
+      const seen = new Set();
+      const wrongEntries = [];
+      for (const h of state.history) {
+        if (h.isCorrect) continue;
+        const q = h.question;
+        const key = q.kind === "mcq" ? `Q:${q.question}` : `T:${q.term}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        wrongEntries.push(q.kind === "mcq"
+          ? {
+              kind: "mcq", id: q.id, category: q.category, question: q.question,
+              choices: q.shuffledChoices.map((c) => c.text), answerIndex: q.correctIndex,
+              term: q.term, description: q.description, advanced: q.advanced, related: q.related
+            }
+          : {
+              kind: "glossary", id: q.id, category: q.category, term: q.term,
+              aliases: q.aliases, description: q.description, advanced: q.advanced, related: q.related
+            });
+      }
+      startQuiz(wrongEntries, "practice");
+    });
+
+    el.statsBtn.addEventListener("click", () => {
+      renderStatsModal();
+      el.statsModal.classList.remove("hidden");
+    });
+    el.closeStatsBtn.addEventListener("click", () => el.statsModal.classList.add("hidden"));
+    el.statsModal.addEventListener("click", (e) => {
+      if (e.target === el.statsModal) el.statsModal.classList.add("hidden");
+    });
+    el.resetStatsBtn.addEventListener("click", () => {
+      if (confirm("これまでの累計正答率と模擬試験履歴をすべてリセットしますか？")) {
+        try { localStorage.removeItem(STATS_KEY); } catch {}
+        renderStatsModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!el.statsModal.classList.contains("hidden")) {
+        if (e.key === "Escape") el.statsModal.classList.add("hidden");
+        return;
+      }
+      if (el.quizScreen.classList.contains("hidden")) return;
+      if (!state.answered && ["1", "2", "3", "4"].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (idx < state.sessionQuestions[state.currentIndex].shuffledChoices.length) handleAnswer(idx);
+      } else if (state.answered && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
-        goNext();
+        nextStep();
       }
     });
+
+    updateMockBadge();
+    refreshResumeBanner();
+    tryFetchJson();
   </script>
 </body>
 </html>
