@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>医療情報基礎知識 クイズ｜医療情報基礎用語集 第2版・訂正表(250424)対応</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    }
+    /* スムーズなフェードインアニメーション */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-cyan-50/40 to-teal-50/50 text-slate-800 flex flex-col">
+
+  <!-- ヘッダー -->
+  <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center gap-3 cursor-pointer" id="header-home-link" title="スタート画面へ戻る">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-teal-500 text-white flex items-center justify-center shadow-sm shrink-0">
+          <!-- 医療クロス＋ブックのアイコン -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-tight">医療情報基礎知識 クイズ</h1>
+          <p class="text-xs text-slate-500">『医療情報基礎用語集 第2版』・訂正表（250424）準拠</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-medium">
+          合格基準 75%
+        </span>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 font-medium">
+          非営利・学習用
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- スタート画面 -->
+    <section id="start-screen" class="animate-fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="max-w-2xl">
+          <span class="inline-block text-xs font-semibold tracking-wider uppercase text-teal-600 mb-2">
+            Medical Information Basic Glossary (2nd Ed.)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
+            医療情報の基礎知識を、<br class="hidden sm:inline" />四択クイズで楽しくチェック。
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            一般社団法人日本医療情報学会 医療情報技師育成部会の『医療情報基礎用語集 第2版』および『訂正表（250424）』を出題範囲とした、医療情報基礎知識検定試験対策・復習用クイズアプリです。
+          </p>
+        </div>
+
+        <!-- 設定フォーム -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 分野選択 -->
+          <div>
+            <label for="category-select" class="block text-sm font-semibold text-slate-700 mb-2">
+              出題分野を選択
+            </label>
+            <select id="category-select" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+              <option value="ALL">全分野ランダム（22問）</option>
+              <option value="1">1. 医療制度と医療関連法規（4問）</option>
+              <option value="2">2. 病院業務と病院の運営管理（3問）</option>
+              <option value="3">3. 医療情報の特性と医療の情報倫理（3問）</option>
+              <option value="4">4. コンピュータの基礎（3問）</option>
+              <option value="5">5. 情報システムの基盤技術（3問）</option>
+              <option value="6">6. 医療情報システムの構成と機能（3問）</option>
+              <option value="7">7. 医療情報の標準化と活用（3問）</option>
+            </select>
+          </div>
+
+          <!-- 出題数選択 -->
+          <div>
+            <span class="block text-sm font-semibold text-slate-700 mb-2">出題数</span>
+            <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="出題数選択">
+              <button type="button" data-count="5" class="count-btn py-3 px-3 rounded-xl border text-sm font-semibold transition border-slate-300 bg-slate-50 text-slate-700 hover:border-sky-400">
+                5問
+              </button>
+              <button type="button" data-count="10" class="count-btn py-3 px-3 rounded-xl border text-sm font-semibold transition border-sky-600 bg-sky-600 text-white shadow-sm">
+                10問
+              </button>
+              <button type="button" data-count="ALL" class="count-btn py-3 px-3 rounded-xl border text-sm font-semibold transition border-slate-300 bg-slate-50 text-slate-700 hover:border-sky-400">
+                全問
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 mt-1.5">※ 選択した分野の問題数が少ない場合は全問出題されます。</p>
+          </div>
+        </div>
+
+        <!-- 開始ボタン -->
+        <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
+          <button id="start-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-bold text-base shadow-md hover:shadow-lg transition cursor-pointer">
+            <span>クイズを開始する</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+          <span class="text-xs text-slate-500 sm:ml-2">
+            💡 キーボードの <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-[11px]">1</kbd>〜<kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-[11px]">4</kbd> キーでも回答できます
+          </span>
+        </div>
+      </div>
+
+      <!-- 原本PDFダウンロード／閲覧リンク -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+          <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          公式PDF資料（日本医療情報学会 医療情報技師育成部会）
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="https://www.hcit.or.jp/wp-content/uploads/2025/03/Medical-Information-Basic-Glossary-2nd.pdf" target="_blank" rel="noopener noreferrer"
+             class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/50 transition group">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-slate-800 group-hover:text-sky-700 truncate">医療情報基礎用語集 第2版</p>
+              <p class="text-xs text-slate-500">令和7年3月26日発行（公式PDF）</p>
+            </div>
+            <span class="shrink-0 text-xs font-medium text-sky-600 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200">PDF</span>
+          </a>
+          <a href="https://www.hcit.or.jp/wp-content/uploads/2025/04/Medical-Information-Basic-Glossary-2nd_errata.pdf" target="_blank" rel="noopener noreferrer"
+             class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 transition group">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-slate-800 group-hover:text-amber-800 truncate">医療情報基礎用語集 第2版 訂正表</p>
+              <p class="text-xs text-slate-500">訂正表（250424・公式PDF）</p>
+            </div>
+            <span class="shrink-0 text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">PDF</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 利用規約・出典について -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+          <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          利用規約・著作権・出典について
+        </h3>
+        <dl class="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
+            <dt class="font-semibold text-slate-800">著作権</dt>
+            <dd class="sm:col-span-3">『医療情報基礎用語集 第2版』および訂正表の著作権は、一般社団法人日本医療情報学会 医療情報技師育成部会に帰属します。</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
+            <dt class="font-semibold text-slate-800">出典</dt>
+            <dd class="sm:col-span-3">『医療情報基礎用語集 第2版』（令和7年3月26日）および『医療情報基礎用語集 第2版 訂正表』（250424）を出典としています。</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
+            <dt class="font-semibold text-slate-800">情報時点</dt>
+            <dd class="sm:col-span-3">令和7年2月末現在の情報を元に記載されています。</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
+            <dt class="font-semibold text-slate-800">利用目的</dt>
+            <dd class="sm:col-span-3">学校や組織内教育・個人学習などの「非営利目的」での利用を前提としています。</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
+            <dt class="font-semibold text-slate-800">改変の明記</dt>
+            <dd class="sm:col-span-3">本アプリでは、元の解説文を四択問題（問題文・選択肢・解説）として一部改変・加工しています。</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
+            <dt class="font-semibold text-slate-800">商標について</dt>
+            <dd class="sm:col-span-3">記載されている製品名は、各メーカの商標または登録商標です。</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-1">
+            <dt class="font-semibold text-slate-800">試験範囲の注記</dt>
+            <dd class="sm:col-span-3">医療情報基礎知識検定試験は、本用語集以外からも出題されます。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- クイズ画面 -->
+    <section id="quiz-screen" class="hidden animate-fade-in space-y-5">
+      <!-- 進捗ヘッダー -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-600 mb-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="question-counter" class="text-sky-700 font-bold">第 1 問 / 10 問</span>
+            <span id="question-category-badge" class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-xs">
+              1. 医療制度と医療関連法規
+            </span>
+          </div>
+          <button id="quit-btn" type="button" class="text-xs text-slate-400 hover:text-slate-700 underline underline-offset-2 cursor-pointer">
+            トップに戻る
+          </button>
+        </div>
+        <!-- 進捗バー -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-teal-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- 問題カード -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <!-- 訂正表反映バッジなど -->
+        <div id="question-badges" class="mb-3 flex flex-wrap gap-2"></div>
+
+        <!-- 問題文 -->
+        <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+          ここに問題文が表示されます。
+        </h2>
+
+        <!-- 四択ボタン -->
+        <div id="choices-container" class="grid grid-cols-1 gap-3">
+          <!-- JSで動的生成 -->
+        </div>
+
+        <!-- 解説ボックス（回答後に表示） -->
+        <div id="explanation-box" class="hidden mt-6 rounded-xl border p-5 animate-fade-in">
+          <div class="flex items-center gap-2 mb-2">
+            <span id="result-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+            <span id="source-page-badge" class="text-xs text-slate-500 font-medium"></span>
+          </div>
+          <p id="explanation-text" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- 次へボタン -->
+        <div class="mt-6 flex justify-end">
+          <button id="next-btn" type="button" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-sm transition cursor-pointer">
+            <span id="next-btn-label">次の問題へ</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="result-screen" class="hidden animate-fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center">
+        <div id="pass-icon-container" class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4">
+          <!-- JSでアイコン切り替え -->
+        </div>
+        <h2 id="result-title" class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">結果発表</h2>
+        <p id="result-subtitle" class="text-sm sm:text-base text-slate-600 mb-6"></p>
+
+        <div class="inline-flex items-baseline gap-2 px-6 py-4 rounded-2xl bg-slate-50 border border-slate-200 mb-6">
+          <span class="text-sm font-medium text-slate-500">正答率</span>
+          <span id="result-rate" class="text-4xl sm:text-5xl font-extrabold text-sky-700">0%</span>
+          <span id="result-score" class="text-sm font-semibold text-slate-600 ml-2">(0 / 0 問正解)</span>
+        </div>
+
+        <!-- 合格ライン表示バー -->
+        <div class="max-w-md mx-auto mb-8">
+          <div class="flex justify-between text-xs text-slate-500 mb-1">
+            <span>0%</span>
+            <span class="font-semibold text-teal-700">合格基準 75%</span>
+            <span>100%</span>
+          </div>
+          <div class="relative w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="result-bar" class="h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+            <!-- 75%基準線 -->
+            <div class="absolute top-0 bottom-0 left-3/4 w-0.5 bg-slate-800/60" title="合格基準 75%"></div>
+          </div>
+        </div>
+
+        <!-- アクションボタン -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button id="review-btn" type="button" class="hidden w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-sm transition cursor-pointer">
+            間違えた問題を復習する
+          </button>
+          <button id="retry-btn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-bold shadow-sm transition cursor-pointer">
+            もう一度挑戦する
+          </button>
+          <button id="back-home-btn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold transition cursor-pointer">
+            設定画面へ戻る
+          </button>
+        </div>
+      </div>
+
+      <!-- 間違えた問題の一覧 -->
+      <div id="wrong-list-card" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          間違えた問題と解説
+        </h3>
+        <div id="wrong-list" class="space-y-4">
+          <!-- JSで生成 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター（利用規約遵守表記・常時表示） -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-2 text-xs text-slate-600 leading-relaxed">
+      <p class="font-semibold text-slate-800">【利用規約・著作権および出典に関する表記】</p>
+      <ul class="space-y-1 list-disc list-inside">
+        <li><strong>著作権：</strong>一般社団法人日本医療情報学会 医療情報技師育成部会に帰属します。</li>
+        <li><strong>出典：</strong>『医療情報基礎用語集 第2版』（令和7年3月26日）および『医療情報基礎用語集 第2版 訂正表』（250424）</li>
+        <li><strong>情報時点：</strong>令和7年2月末現在の情報を元に記載されています。</li>
+        <li><strong>利用目的：</strong>学校や組織内教育・個人学習などの「非営利目的」での利用を前提としています。</li>
+        <li><strong>改変の明記：</strong>元の解説文を四択問題（問題文・選択肢・解説）として一部改変・加工しています。</li>
+        <li><strong>商標：</strong>記載されている製品名は、各メーカの商標または登録商標です。</li>
+        <li><strong>試験範囲の注記：</strong>医療情報基礎知識検定試験は、本用語集以外からも出題されます。</li>
+      </ul>
+      <div class="pt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+        <a href="https://www.hcit.or.jp/wp-content/uploads/2025/03/Medical-Information-Basic-Glossary-2nd.pdf" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:underline">
+          公式PDF：医療情報基礎用語集 第2版
+        </a>
+        <a href="https://www.hcit.or.jp/wp-content/uploads/2025/04/Medical-Information-Basic-Glossary-2nd_errata.pdf" target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:underline">
+          公式PDF：訂正表（250424）
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- クイズデータおよび制御スクリプト -->
+  <script>
+    /**
+     * 分野ラベル定義
+     */
+    const CATEGORIES = {
+      '1': '1. 医療制度と医療関連法規',
+      '2': '2. 病院業務と病院の運営管理',
+      '3': '3. 医療情報の特性と医療の情報倫理',
+      '4': '4. コンピュータの基礎',
+      '5': '5. 情報システムの基盤技術',
+      '6': '6. 医療情報システムの構成と機能',
+      '7': '7. 医療情報の標準化と活用'
+    };
+
+    /**
+     * 問題データ（全22問）
+     * 『医療情報基礎用語集 第2版』および『訂正表（250424）』準拠
+     */
+    const QUESTIONS = [
+      // --- 1. 医療制度と医療関連法規（4問） ---
+      {
+        id: 'q1-1',
+        category: '1',
+        question: '次世代医療基盤法の2024年施行改正で新たに創設された情報はどれか。',
+        choices: [
+          '仮名加工医療情報',
+          '匿名加工医療情報',
+          '特定個人情報',
+          '個人関連情報'
+        ],
+        answerIndex: 0,
+        explanation: '2023年公布・2024年施行の改正次世代医療基盤法では、従来の「匿名加工医療情報」に加え、他の情報と照合しない限り個人を特定できないよう加工した「仮名加工医療情報」を作成し、利用に供する仕組みが創設されました。',
+        sourcePage: '第2版 p.3（次世代医療基盤法・仮名加工医療情報）',
+        errata: false
+      },
+      {
+        id: 'q1-2',
+        category: '1',
+        question: '【訂正表250424反映】診療放射線技師および歯科衛生士の根拠法における「業務独占」はどれか。',
+        choices: [
+          'あり（○） ※第2版訂正表で「-」から「○」に訂正',
+          'なし（-）',
+          '診療放射線技師のみあり（○）',
+          '歯科衛生士のみあり（○）'
+        ],
+        answerIndex: 0,
+        explanation: '医療情報基礎用語集 第2版 訂正表（250424）により、p.18の表2「保健医療・福祉関係国家資格等の名称独占と業務独占」において、診療放射線技師と歯科衛生士の業務独占は「-」から「○（あり）」に訂正されました。',
+        sourcePage: '第2版 p.18 表2／訂正表（250424）p.1',
+        errata: true
+      },
+      {
+        id: 'q1-3',
+        category: '1',
+        question: '2024年度開始の第8次医療計画で「5疾病6事業」の6事業目として追加されたものはどれか。',
+        choices: [
+          '新興感染症等の感染拡大時における医療',
+          '在宅医療の確保',
+          '地域包括ケアシステムの推進',
+          '高齢者医療の確保'
+        ],
+        answerIndex: 0,
+        explanation: '以前は5疾病5事業でしたが、2024年度から開始した第8次医療計画において、6事業目として「新興感染症等の感染拡大時における医療」が追加されました。なお、在宅医療の確保は5疾病6事業とは別に医療計画の記載事項となっています。',
+        sourcePage: '第2版 p.10（5疾病6事業）',
+        errata: false
+      },
+      {
+        id: 'q1-4',
+        category: '1',
+        question: '2024年度から2035年度まで12年間で計画実施されている「健康日本21」の名称はどれか。',
+        choices: [
+          '健康日本21（第三次）',
+          '健康日本21（第二次）',
+          '健康日本21（第四次）',
+          '新・健康日本21'
+        ],
+        answerIndex: 0,
+        explanation: '健康日本21は2000年度から始まり、2013〜2022年度が第二次、そして課題等を踏まえた「健康日本21（第三次）」が2024年度から2035年度までの12年間で計画実施されています。',
+        sourcePage: '第2版 p.20（健康日本21）',
+        errata: false
+      },
+
+      // --- 2. 病院業務と病院の運営管理（3問） ---
+      {
+        id: 'q2-1',
+        category: '2',
+        question: '病床稼働率が100%を超える場合がある理由として正しいものはどれか。',
+        choices: [
+          '在院患者数に退院患者数を加算して算出するため',
+          '実働病床数ではなく許可病床数で割るため',
+          '外来患者数を含めて算出するため',
+          '平均在院日数が365日を超える場合があるため'
+        ],
+        answerIndex: 0,
+        explanation: '病床稼働率は「((在院患者延べ数＋退院患者延べ数) / (実働病床数×日数))×100」で算出します。入退院が同日に発生した病床は患者数が「2名」となるため、100%を超えることがあります（病床利用率より高くなるのが一般的）。',
+        sourcePage: '第2版 p.37（病床稼働率）',
+        errata: false
+      },
+      {
+        id: 'q2-2',
+        category: '2',
+        question: '医療安全における「ハインリッヒの法則」で、1件の大きな事故の裏にある軽微な事故とヒヤリハットの件数はどれか。',
+        choices: [
+          '軽微な事故29件、ヒヤリハット300件',
+          '軽微な事故19件、ヒヤリハット200件',
+          '軽微な事故30件、ヒヤリハット300件',
+          '軽微な事故10件、ヒヤリハット100件'
+        ],
+        answerIndex: 0,
+        explanation: 'ハインリッヒの法則は、1件の大きな事故・災害の裏には、29件の軽微な事故・災害、そして300件のヒヤリハットがあるという経験則です。重大事故防止のためにはヒヤリハットの段階で対処することが重要とされています。',
+        sourcePage: '第2版 p.41（ハインリッヒの法則）',
+        errata: false
+      },
+      {
+        id: 'q2-3',
+        category: '2',
+        question: '注射実施などの医療行為の際に行う「三点認証」で照合する3つの要素はどれか。',
+        choices: [
+          'オーダ認証（薬剤）、患者認証、実施者認証',
+          '患者認証、医師認証、薬剤師認証',
+          '病名認証、用量認証、時刻認証',
+          'オーダ認証、病床認証、保険証認証'
+        ],
+        answerIndex: 0,
+        explanation: '三点認証は、「どの薬剤（オーダ認証）を」「誰に（患者認証：リストバンド等）」「誰が（実施者認証：名札のFeliCaやバーコード等）」実施するかを照合して医療安全に貢献する方式です。',
+        sourcePage: '第2版 p.43（三点認証）',
+        errata: false
+      },
+
+      // --- 3. 医療情報の特性と医療の情報倫理（3問） ---
+      {
+        id: 'q3-1',
+        category: '3',
+        question: '優先的に標準化を進める「3文書6情報」のうち、「3文書」に含まれないものはどれか。',
+        choices: [
+          '処方箋',
+          '診療情報提供書',
+          '退院時サマリー（キー画像等を含む）',
+          '健康診断結果報告書'
+        ],
+        answerIndex: 0,
+        explanation: '3文書6情報の「3文書」は、①診療情報提供書、②キー画像等を含む退院時サマリー、③健康診断結果報告書です。処方情報は「6情報」に含まれます。',
+        sourcePage: '第2版 p.46（3文書6情報）',
+        errata: false
+      },
+      {
+        id: 'q3-2',
+        category: '3',
+        question: '診療録（カルテ）の法定保存期間（医師法）と放射線の照射録（診療放射線技師法）の保存期間の組合せはどれか。',
+        choices: [
+          '診療録5年、照射録2年',
+          '診療録3年、照射録2年',
+          '診療録5年、照射録3年',
+          '診療録10年、照射録5年'
+        ],
+        answerIndex: 0,
+        explanation: '法定保存期間は、診療録が5年間（医師法・歯科医師法）、放射線の照射録が2年間（診療放射線技師法）です。なお、調剤済み処方箋・調剤録は3年間、特定生物由来製品の記録は20年間です。',
+        sourcePage: '第2版 p.46 表5（法定保存期間）',
+        errata: false
+      },
+      {
+        id: 'q3-3',
+        category: '3',
+        question: '患者の意思によらず医師が治療法を決定するような、強い立場にある者が弱い立場にある者に介入・干渉することを何というか。',
+        choices: [
+          'パターナリズム',
+          'インフォームドコンセント',
+          'セカンドオピニオン',
+          'オプトアウト'
+        ],
+        answerIndex: 0,
+        explanation: 'パターナリズムとは、強い立場にある者が弱い立場にある者に対し、後者の意思に反して行動に介入・干渉することです。かつての医療では医師主導のパターナリズムが主流でしたが、現在は説明と同意（IC）が重視されます。',
+        sourcePage: '第2版 p.49（パターナリズム）',
+        errata: false
+      },
+
+      // --- 4. コンピュータの基礎（3問） ---
+      {
+        id: 'q4-1',
+        category: '4',
+        question: 'コンピュータの五大装置のうち、中央処理装置（CPU）を構成する2つの装置はどれか。',
+        choices: [
+          '演算装置と制御装置',
+          '入力装置と出力装置',
+          '記憶装置と演算装置',
+          '制御装置と記憶装置'
+        ],
+        answerIndex: 0,
+        explanation: '中央処理装置（CPU: Central Processing Unit）は、算術・論理演算を行う「演算装置」と、他の装置を制御する「制御装置」を総称したものです。',
+        sourcePage: '第2版 p.64（中央処理装置）',
+        errata: false
+      },
+      {
+        id: 'q4-2',
+        category: '4',
+        question: '複数のハードディスクを組み合わせ、分割したデータとそのパリティ値を分散記録して速度と信頼性を向上させるRAIDレベルはどれか。',
+        choices: [
+          'RAID 5',
+          'RAID 0',
+          'RAID 1',
+          'RAID 2'
+        ],
+        answerIndex: 0,
+        explanation: 'RAID 5は、分割したデータとそのパリティ値を複数のディスクに分散記録することで速度と信頼性を両立させます。RAID 0はストライピング（速度向上のみ）、RAID 1はミラーリング（信頼性向上）です。',
+        sourcePage: '第2版 p.71（RAID）',
+        errata: false
+      },
+      {
+        id: 'q4-3',
+        category: '4',
+        question: '圧縮したデータを解凍した場合に、圧縮前のデータに完全には戻らないが圧縮率を上げられる圧縮方式はどれか。',
+        choices: [
+          '非可逆圧縮（例：JPEG）',
+          '可逆圧縮（例：ZIP）',
+          '差分圧縮',
+          'テキスト圧縮'
+        ],
+        answerIndex: 0,
+        explanation: '非可逆圧縮（不可逆圧縮）は、解凍時に元のデータに完全には戻らず情報欠落があるものの、圧縮率を高くできる方式です。代表例に静止画のJPEGなどがあります。',
+        sourcePage: '第2版 p.62-63（非可逆圧縮）',
+        errata: false
+      },
+
+      // --- 5. 情報システムの基盤技術（3問） ---
+      {
+        id: 'q5-1',
+        category: '5',
+        question: 'データベースのトランザクション処理が備えるべきACID特性のうち「A（Atomicity）」の意味はどれか。',
+        choices: [
+          '原子性：すべて完了するか、まったく実行されないかのどちらか',
+          '一貫性：実行前後でデータの整合性が保たれる',
+          '独立性：同時実行されても互いに影響を受けない',
+          '永続性：完了後は障害が発生してもデータが失われない'
+        ],
+        answerIndex: 0,
+        explanation: 'ACID特性は、A=Atomicity（原子性）、C=Consistency（一貫性）、I=Isolation（独立性）、D=Durability（永続性）の4つです。',
+        sourcePage: '第2版 p.87（ACID特性）',
+        errata: false
+      },
+      {
+        id: 'q5-2',
+        category: '5',
+        question: '感染したコンピュータや記憶装置内のファイルを暗号化し、復号と引き換えに金銭を要求するマルウェアはどれか。',
+        choices: [
+          'ランサムウェア',
+          'トロイの木馬',
+          'ワーム',
+          'スパム'
+        ],
+        answerIndex: 0,
+        explanation: 'ランサムウェアは、ファイルを暗号化して使用不能にし、復号と引き換えに金銭（ランサム＝身代金）を要求するマルウェアです。',
+        sourcePage: '第2版 p.91（ランサムウェア）',
+        errata: false
+      },
+      {
+        id: 'q5-3',
+        category: '5',
+        question: '保健医療福祉分野の公開鍵基盤の略称で、27種類の国家資格と5種類の管理者資格を証明できる仕組みはどれか。',
+        choices: [
+          'HPKI',
+          'PKI',
+          'ISMS',
+          'CSIRT'
+        ],
+        answerIndex: 0,
+        explanation: 'HPKI（Healthcare Public Key Infrastructure）は、保健医療福祉分野の公開鍵基盤であり、医師・薬剤師・看護師など27種類の国家資格と5種類の管理者資格を証明でき、電子処方箋や電子的な診療情報提供書等に利用されます。',
+        sourcePage: '第2版 p.94（HPKI）',
+        errata: false
+      },
+
+      // --- 6. 医療情報システムの構成と機能（3問） ---
+      {
+        id: 'q6-1',
+        category: '6',
+        question: '厚生労働省が提示する「電子保存の三原則（3基準）」の組合せはどれか。',
+        choices: [
+          '真正性、見読性、保存性',
+          '機密性、完全性、可用性',
+          '正確性、即時性、安全性',
+          '透明性、追跡性、復元性'
+        ],
+        answerIndex: 0,
+        explanation: '電子保存の三原則（3基準）は「真正性」「見読性」「保存性」です。なお、「機密性・完全性・可用性」は情報セキュリティの3要素（CIA）です。',
+        sourcePage: '第2版 p.109（電子保存の三原則）',
+        errata: false
+      },
+      {
+        id: 'q6-2',
+        category: '6',
+        question: '医用画像を蓄積・管理・参照するシステムの略称はどれか。',
+        choices: [
+          'PACS',
+          'RIS',
+          'LIS',
+          'HIS'
+        ],
+        answerIndex: 0,
+        explanation: 'PACS（Picture Archiving and Communication System：医用画像管理システム）は、放射線・内視鏡・超音波などの医用画像を蓄積・管理・参照するシステムです。',
+        sourcePage: '第2版 p.103（PACS）',
+        errata: false
+      },
+      {
+        id: 'q6-3',
+        category: '6',
+        question: '遠隔医療のうち、医療機関間で医師対医師で行われる形態（テレラジオロジーやテレパソロジーなど）はどれか。',
+        choices: [
+          'DtoD',
+          'DtoP',
+          'DtoPwN',
+          'BtoB'
+        ],
+        answerIndex: 0,
+        explanation: 'DtoD（Doctor to Doctor）は、医師対医師で行われる遠隔医療連携の形態で、テレラジオロジー（遠隔放射線診断）やテレパソロジー（遠隔病理診断）などが含まれます。',
+        sourcePage: '第2版 p.106（テレメディスン・DtoD）',
+        errata: false
+      },
+
+      // --- 7. 医療情報の標準化と活用（3問） ---
+      {
+        id: 'q7-1',
+        category: '7',
+        question: '薬価基準収載医薬品コード、YJコード、レセ電算コード、JANコードの4種類を対応付ける管理番号はどれか。',
+        choices: [
+          'HOTコード（HOT番号）',
+          'JLAC10',
+          'Kコード',
+          'ICD-10'
+        ],
+        answerIndex: 0,
+        explanation: 'HOTコード（HOT番号）は、MEDIS-DCが管理・配布している、薬価基準収載医薬品コード・個別医薬品コード（YJコード）・レセプト電算処理システム用コード・流通取引コード（JANコード）の4種類を対応付ける管理番号です。',
+        sourcePage: '第2版 p.114（HOT番号）',
+        errata: false
+      },
+      {
+        id: 'q7-2',
+        category: '7',
+        question: 'HL7 Internationalが策定した、EHRのデータフォーマット（リソース）と交換用APIの規格はどれか。',
+        choices: [
+          'FHIR',
+          'DICOM',
+          'SS-MIX2',
+          'SNOMED-CT'
+        ],
+        answerIndex: 0,
+        explanation: 'FHIR（Fast Healthcare Interoperability Resources）は、EHRのデータフォーマットおよび要素（リソース）を記述する規格と、EHRを交換するためのAPIであり、HL7 Internationalが策定しました。',
+        sourcePage: '第2版 p.115（FHIR）',
+        errata: false
+      },
+      {
+        id: 'q7-3',
+        category: '7',
+        question: 'データの種類と尺度のうち、原点「0」に特別な意味があり加減乗除が可能な尺度はどれか。',
+        choices: [
+          '比尺度（身長・体重など）',
+          '間隔尺度（気温・体温など）',
+          '順序尺度（満足度・順位など）',
+          '名義尺度（性別・血液型など）'
+        ],
+        answerIndex: 0,
+        explanation: '比尺度（比率尺度）は原点「0」が特別な意味（何もない状態）を持ち、加減乗除が可能な尺度です。例として身長、体重、血圧、赤血球数などがあります。',
+        sourcePage: '第2版 p.119（比尺度・表13）',
+        errata: false
+      }
+    ];
+
+    // --- アプリ状態管理 ---
+    let selectedCount = '10'; // '5', '10', 'ALL'
+    let quizList = [];
+    let currentIndex = 0;
+    let score = 0;
+    let wrongAnswers = [];
+    let isAnswered = false;
+
+    // --- DOM要素 ---
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+
+    const categorySelect = document.getElementById('category-select');
+    const countBtns = document.querySelectorAll('.count-btn');
+    const startBtn = document.getElementById('start-btn');
+    const headerHomeLink = document.getElementById('header-home-link');
+    const quitBtn = document.getElementById('quit-btn');
+
+    const questionCounter = document.getElementById('question-counter');
+    const questionCategoryBadge = document.getElementById('question-category-badge');
+    const progressBar = document.getElementById('progress-bar');
+    const questionBadges = document.getElementById('question-badges');
+    const questionText = document.getElementById('question-text');
+    const choicesContainer = document.getElementById('choices-container');
+    const explanationBox = document.getElementById('explanation-box');
+    const resultBadge = document.getElementById('result-badge');
+    const sourcePageBadge = document.getElementById('source-page-badge');
+    const explanationText = document.getElementById('explanation-text');
+    const nextBtn = document.getElementById('next-btn');
+    const nextBtnLabel = document.getElementById('next-btn-label');
+
+    const passIconContainer = document.getElementById('pass-icon-container');
+    const resultTitle = document.getElementById('result-title');
+    const resultSubtitle = document.getElementById('result-subtitle');
+    const resultRate = document.getElementById('result-rate');
+    const resultScore = document.getElementById('result-score');
+    const resultBar = document.getElementById('result-bar');
+    const reviewBtn = document.getElementById('review-btn');
+    const retryBtn = document.getElementById('retry-btn');
+    const backHomeBtn = document.getElementById('back-home-btn');
+    const wrongListCard = document.getElementById('wrong-list-card');
+    const wrongList = document.getElementById('wrong-list');
+
+    // --- ユーティリティ：配列シャッフル（Fisher-Yates） ---
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // --- 画面切り替え ---
+    function showScreen(screenEl) {
+      startScreen.classList.add('hidden');
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      screenEl.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 出題数ボタンの選択UI ---
+    countBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedCount = btn.dataset.count;
+        countBtns.forEach(b => {
+          b.className = 'count-btn py-3 px-3 rounded-xl border text-sm font-semibold transition border-slate-300 bg-slate-50 text-slate-700 hover:border-sky-400 cursor-pointer';
+        });
+        btn.className = 'count-btn py-3 px-3 rounded-xl border text-sm font-semibold transition border-sky-600 bg-sky-600 text-white shadow-sm cursor-pointer';
+      });
+    });
+
+    // --- クイズ開始 ---
+    function startQuiz(customQuestions = null) {
+      if (customQuestions) {
+        quizList = shuffleArray(customQuestions);
+      } else {
+        const cat = categorySelect.value;
+        let pool = cat === 'ALL'
+          ? QUESTIONS
+          : QUESTIONS.filter(q => q.category === cat);
+        pool = shuffleArray(pool);
+
+        if (selectedCount !== 'ALL') {
+          const limit = parseInt(selectedCount, 10);
+          pool = pool.slice(0, Math.min(limit, pool.length));
+        }
+        quizList = pool;
+      }
+
+      currentIndex = 0;
+      score = 0;
+      wrongAnswers = [];
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    // --- 問題レンダリング ---
+    function renderQuestion() {
+      isAnswered = false;
+      const q = quizList[currentIndex];
+
+      // 選択肢をシャッフルして正解インデックスを追跡
+      const indexedChoices = q.choices.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.answerIndex
+      }));
+      const shuffledChoices = shuffleArray(indexedChoices);
+
+      // ヘッダー・進捗
+      questionCounter.textContent = `第 ${currentIndex + 1} 問 / ${quizList.length} 問`;
+      questionCategoryBadge.textContent = CATEGORIES[q.category] || '分野';
+      const progressPct = ((currentIndex + 1) / quizList.length) * 100;
+      progressBar.style.width = `${progressPct}%`;
+
+      // バッジ
+      questionBadges.innerHTML = '';
+      if (q.errata) {
+        const badge = document.createElement('span');
+        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300';
+        badge.textContent = '訂正表（250424）反映';
+        questionBadges.appendChild(badge);
+      }
+
+      // 問題文
+      questionText.textContent = q.question;
+
+      // 選択肢ボタン生成
+      choicesContainer.innerHTML = '';
+      shuffledChoices.forEach((choice, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = idx;
+        btn.dataset.correct = choice.isCorrect ? 'true' : 'false';
+        btn.className = 'choice-btn w-full text-left flex items-start gap-3 p-4 rounded-xl border-2 border-slate-200 bg-slate-50/70 hover:border-sky-400 hover:bg-sky-50/60 transition cursor-pointer';
+
+        const keyBadge = document.createElement('span');
+        keyBadge.className = 'key-badge shrink-0 w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-600 font-bold text-xs flex items-center justify-center mt-0.5';
+        keyBadge.textContent = idx + 1;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'text-sm sm:text-base font-medium text-slate-800 leading-snug';
+        textSpan.textContent = choice.text;
+
+        btn.appendChild(keyBadge);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener('click', () => handleAnswer(btn, q, shuffledChoices));
+        choicesContainer.appendChild(btn);
+      });
+
+      // 解説・次へボタンを非表示
+      explanationBox.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+    }
+
+    // --- 回答処理 ---
+    function handleAnswer(selectedBtn, q, shuffledChoices) {
+      if (isAnswered) return;
+      isAnswered = true;
+
+      const isCorrect = selectedBtn.dataset.correct === 'true';
+      const allBtns = choicesContainer.querySelectorAll('.choice-btn');
+
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-sky-400', 'hover:bg-sky-50/60', 'cursor-pointer');
+        btn.classList.add('cursor-default');
+
+        const badge = btn.querySelector('.key-badge');
+        if (btn.dataset.correct === 'true') {
+          btn.classList.remove('border-slate-200', 'bg-slate-50/70');
+          btn.classList.add('border-emerald-500', 'bg-emerald-50');
+          badge.classList.remove('bg-white', 'border-slate-300', 'text-slate-600');
+          badge.classList.add('bg-emerald-500', 'border-emerald-500', 'text-white');
+        } else if (btn === selectedBtn && !isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-slate-50/70');
+          btn.classList.add('border-rose-500', 'bg-rose-50');
+          badge.classList.remove('bg-white', 'border-slate-300', 'text-slate-600');
+          badge.classList.add('bg-rose-500', 'border-rose-500', 'text-white');
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      if (isCorrect) {
+        score++;
+        explanationBox.className = 'mt-6 rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 animate-fade-in';
+        resultBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white';
+        resultBadge.textContent = '○ 正解！';
+      } else {
+        wrongAnswers.push(q);
+        explanationBox.className = 'mt-6 rounded-xl border border-rose-200 bg-rose-50/70 p-5 animate-fade-in';
+        resultBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white';
+        resultBadge.textContent = '× 不正解';
+      }
+
+      sourcePageBadge.textContent = `出典：${q.sourcePage}`;
+      explanationText.textContent = q.explanation;
+
+      nextBtnLabel.textContent = currentIndex + 1 < quizList.length ? '次の問題へ' : '結果を見る';
+      nextBtn.classList.remove('hidden');
+    }
+
+    // --- 次の問題へ ---
+    function goNext() {
+      if (currentIndex + 1 < quizList.length) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    // --- 結果画面表示 ---
+    function showResult() {
+      showScreen(resultScreen);
+
+      const total = quizList.length;
+      const rate = Math.round((score / total) * 100);
+      const passed = rate >= 75;
+
+      resultRate.textContent = `${rate}%`;
+      resultScore.textContent = `(${score} / ${total} 問正解)`;
+      resultBar.style.width = `${rate}%`;
+
+      if (passed) {
+        passIconContainer.className = 'w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4';
+        passIconContainer.innerHTML = `<svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+        resultTitle.textContent = '合格基準（75%）クリア！';
+        resultSubtitle.textContent = 'おめでとうございます！素晴らしい理解度です。';
+        resultBar.className = 'h-full rounded-full transition-all duration-700 bg-gradient-to-r from-emerald-500 to-teal-500';
+      } else {
+        passIconContainer.className = 'w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4';
+        passIconContainer.innerHTML = `<svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+        resultTitle.textContent = 'あと少しで合格基準（75%）！';
+        resultSubtitle.textContent = '間違えた問題を復習して、再挑戦してみましょう。';
+        resultBar.className = 'h-full rounded-full transition-all duration-700 bg-gradient-to-r from-amber-400 to-orange-500';
+      }
+
+      // 間違えた問題リスト
+      if (wrongAnswers.length > 0) {
+        reviewBtn.classList.remove('hidden');
+        wrongListCard.classList.remove('hidden');
+        wrongList.innerHTML = '';
+
+        wrongAnswers.forEach((q, idx) => {
+          const item = document.createElement('div');
+          item.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/70';
+
+          const catLine = document.createElement('div');
+          catLine.className = 'flex items-center gap-2 flex-wrap mb-1.5';
+          catLine.innerHTML = `<span class="text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">${CATEGORIES[q.category]}</span>` +
+            (q.errata ? `<span class="text-xs font-semibold text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full">訂正表反映</span>` : '');
+
+          const qEl = document.createElement('p');
+          qEl.className = 'text-sm font-bold text-slate-900 mb-1.5';
+          qEl.textContent = `Q${idx + 1}. ${q.question}`;
+
+          const aEl = document.createElement('p');
+          aEl.className = 'text-sm font-semibold text-emerald-700 mb-1';
+          aEl.textContent = `正解：${q.choices[q.answerIndex]}`;
+
+          const expEl = document.createElement('p');
+          expEl.className = 'text-xs sm:text-sm text-slate-600 leading-relaxed';
+          expEl.textContent = `${q.explanation}（出典：${q.sourcePage}）`;
+
+          item.appendChild(catLine);
+          item.appendChild(qEl);
+          item.appendChild(aEl);
+          item.appendChild(expEl);
+          wrongList.appendChild(item);
+        });
+      } else {
+        reviewBtn.classList.add('hidden');
+        wrongListCard.classList.add('hidden');
+      }
+    }
+
+    // --- イベントリスナー ---
+    startBtn.addEventListener('click', () => startQuiz());
+    nextBtn.addEventListener('click', goNext);
+    quitBtn.addEventListener('click', () => showScreen(startScreen));
+    headerHomeLink.addEventListener('click', () => showScreen(startScreen));
+    retryBtn.addEventListener('click', () => startQuiz());
+    backHomeBtn.addEventListener('click', () => showScreen(startScreen));
+    reviewBtn.addEventListener('click', () => {
+      if (wrongAnswers.length > 0) {
+        startQuiz([...wrongAnswers]);
+      }
+    });
+
+    // キーボードショートカット（1〜4キーで回答、Enterで次へ）
+    document.addEventListener('keydown', (e) => {
+      if (quizScreen.classList.contains('hidden')) return;
+
+      if (!isAnswered && ['1', '2', '3', '4'].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        const targetBtn = choicesContainer.querySelector(`.choice-btn[data-index="${idx}"]`);
+        if (targetBtn) targetBtn.click();
+      } else if (isAnswered && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        goNext();
+      }
+    });
+  </script>
+</body>
+</html>
